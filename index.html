@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SHADDER v6.5 â€” Next-Gen PC Runtime &amp; Launcher</title>
-  <meta name="description" content="SHADDER v6.5 â€” Ultra-optimized D3D12 runtime, 6 GB/8 GB Low-VRAM engine, HUD-less FSR 3.1.6 Frame Generation, and unified WPF launcher." />
+  <title>SHADDER v6.5 &mdash; Next-Gen PC Runtime &amp; Launcher</title>
+  <meta name="description" content="SHADDER v6.5 &mdash; Ultra-optimized D3D12 runtime, 6 GB/8 GB Low-VRAM engine, HUD-less FSR 3.1.6 Frame Generation, and unified WPF launcher." />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -285,7 +285,7 @@
       letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
     }
     .marquee span { display: inline-flex; align-items: center; gap: 16px; white-space: nowrap; }
-    .marquee span::before { content: "âœ¦"; color: var(--pink); }
+    .marquee span::before { content: "\2726"; color: var(--pink); }
     @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
     /* Section Headings */
@@ -514,14 +514,14 @@
           <div class="hero-copy">
             <div class="eyebrow hero-anim">
               <span class="pulse-dot"></span>
-              <span>Unified D3D12 Runtime â€¢ Release v6.5</span>
+              <span>Unified D3D12 Runtime &bull; Release v6.5</span>
             </div>
             <h1 class="hero-anim">
               SILKY PC PLAY.<br />
               <span class="grad-text">BUILT FOR 6GB+.</span>
             </h1>
             <p class="hero-sub hero-anim">
-              <strong>SHADDER v6.5</strong> fuses the sharpest architectural breakthroughs across the entire LARP ecosystem into one ultra-clean, zero-leak D3D12 runtime and native WPF launcher â€” engineered to run smoothly even on <strong>6 GB RTX laptops &amp; 16 GB RAM</strong>.
+              <strong>SHADDER v6.5</strong> fuses the sharpest architectural breakthroughs across the entire LARP ecosystem into one ultra-clean, zero-leak D3D12 runtime and native WPF launcher &mdash; engineered to run smoothly even on <strong>6 GB RTX laptops &amp; 16 GB RAM</strong>.
             </p>
             <div class="hero-actions hero-anim">
               <a class="btn btn-primary btn-lg magnetic download-cta" href="https://github.com/shadder6/SHADDER/releases" target="_blank" rel="noopener">
@@ -559,7 +559,7 @@
           <div class="telemetry-card hero-anim" id="heroCard">
             <div class="hud-top">
               <span class="hud-brand">SHADDER v6.5 // LIVE TELEMETRY</span>
-              <span class="hud-keys">F9 HUD Â· F10 MENU Â· F11 FULL</span>
+              <span class="hud-keys">F9 HUD &middot; F10 MENU &middot; F11 FULL</span>
             </div>
             <div class="hud-fps-row">
               <div class="hud-fps">
@@ -585,7 +585,7 @@
               <li><span class="k">Frame Generation</span><span class="v mint">HUD-less FSR 3.1.6</span></li>
               <li><span class="k">Ray Tracing Mode</span><span class="v">Reduced (RTGI + Fast Trace)</span></li>
               <li><span class="k">Map / UI Pager</span><span class="v mint">100% Protected (&le;32 MiB)</span></li>
-              <li><span class="k">Descriptor Guard</span><span class="v pink">Normalized Â· 0 Leak</span></li>
+              <li><span class="k">Descriptor Guard</span><span class="v pink">Normalized &middot; 0 Leak</span></li>
               <li><span class="k">Pipeline Warmup</span><span class="v">Used-Only + Async PSO</span></li>
             </ul>
           </div>
@@ -624,7 +624,7 @@
           <span class="sec-kicker">01 // Deep Engine Engineering</span>
           <h2>Not a config tweak.<br />An architectural overhaul.</h2>
           <p class="sec-desc">
-            Every single bottleneck â€” from 128 MiB VRAM fragmentation and 5-second GPU stalls to HUD-smearing frame generation and multi-gigabyte descriptor leaks â€” was surgically resolved at the Rust &amp; D3D12 level.
+            Every single bottleneck &mdash; from 128 MiB VRAM fragmentation and 5-second GPU stalls to HUD-smearing frame generation and multi-gigabyte descriptor leaks &mdash; was surgically resolved at the Rust &amp; D3D12 level.
           </p>
         </div>
 
@@ -721,7 +721,7 @@
           <span class="sec-kicker">02 // 6 GB &amp; 16 GB Hardware Discipline</span>
           <h2>Built for real laptops,<br />not just 24 GB flagship rigs.</h2>
           <p class="sec-desc">
-            Standard builds assume 12â€“24 GB of VRAM and 32 GB of system RAM. SHADDER v6.5 actively trims hidden pools, coalesces tile updates, and keeps your memory graph firmly in the green.
+            Standard builds assume 12&ndash;24 GB of VRAM and 32 GB of system RAM. SHADDER v6.5 actively trims hidden pools, coalesces tile updates, and keeps your memory graph firmly in the green.
           </p>
         </div>
 
@@ -817,7 +817,7 @@
           <span class="sec-kicker">04 // 3-Minute Setup</span>
           <h2>Drop in. Launch. Drive.</h2>
           <p class="sec-desc">
-            Portable folder structure â€” keeps all data, saves, shader caches, and logs self-contained beside <code>Shadder.exe</code>.
+            Portable folder structure &mdash; keeps all data, saves, shader caches, and logs self-contained beside <code>Shadder.exe</code>.
           </p>
         </div>
 
@@ -886,7 +886,7 @@
         </div>
       </div>
       <p class="legal-note">
-        SHADDER is an open-source runtime &amp; launcher package built on upstream LARP &amp; community PRs. No copyrighted game executables, assets, or proprietary upscaler DLLs are distributed in this repository â€” users supply their own legal files and optionally fetch official NVIDIA/AMD SDKs via <code>Install-Upscalers.cmd</code>.
+        SHADDER is an open-source runtime &amp; launcher package built on upstream LARP &amp; community PRs. No copyrighted game executables, assets, or proprietary upscaler DLLs are distributed in this repository &mdash; users supply their own legal files and optionally fetch official NVIDIA/AMD SDKs via <code>Install-Upscalers.cmd</code>.
       </p>
     </div>
   </footer>
@@ -920,7 +920,7 @@
     // Interactive Hardware Profile Switcher
     const PROFILES = {
       "6gb": [
-        `<span class="c"># SHADDER v6.5 â€” 6 GB VRAM Laptop Profile (RTX 3060 / 4050)</span>`,
+        `<span class="c"># SHADDER v6.5 &mdash; 6 GB VRAM Laptop Profile (RTX 3060 / 4050)</span>`,
         `<span class="k">ConsoleProfile</span>      = <span class="v">series-s</span>`,
         `<span class="k">V4Resolution</span>        = <span class="v">1920x1080</span>`,
         `<span class="k">V4DlssPreset</span>        = <span class="v">K</span>   <span class="c"># Crisp Transformer v1, zero green ringing</span>`,
@@ -932,7 +932,7 @@
         `<span class="k">FrameGeneration</span>     = <span class="v">fsr 2x (HUD-less INTERFACE_COMPOSITE)</span>`
       ],
       "8gb": [
-        `<span class="c"># SHADDER v6.5 â€” 8 GB VRAM Profile (RTX 3070 / 4060 / RX 7600)</span>`,
+        `<span class="c"># SHADDER v6.5 &mdash; 8 GB VRAM Profile (RTX 3070 / 4060 / RX 7600)</span>`,
         `<span class="k">ConsoleProfile</span>      = <span class="v">series-s</span>`,
         `<span class="k">V4Resolution</span>        = <span class="v">1920x1080</span>`,
         `<span class="k">V4DlssPreset</span>        = <span class="v">K</span>`,
@@ -944,7 +944,7 @@
         `<span class="k">FrameGeneration</span>     = <span class="v">fsr 2x (or DLSS-G on RTX 40+)</span>`
       ],
       "12gb": [
-        `<span class="c"># SHADDER v6.5 â€” 12 GB+ High-End Profile (RTX 4070+ / 50 Series)</span>`,
+        `<span class="c"># SHADDER v6.5 &mdash; 12 GB+ High-End Profile (RTX 4070+ / 50 Series)</span>`,
         `<span class="k">ConsoleProfile</span>      = <span class="v">series-x</span>`,
         `<span class="k">V4Resolution</span>        = <span class="v">2560x1440 / 3840x2160</span>`,
         `<span class="k">V4DlssPreset</span>        = <span class="v">K</span>`,
