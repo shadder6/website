@@ -581,9 +581,9 @@
               <div class="vram-seg" style="width:9%;background:#ff3b8d"></div>
             </div>
             <ul class="hud-list">
-              <li><span class="k">Upscaler &amp; Preset</span><span class="v cyan">DLSS Preset K + CAS</span></li>
+              <li><span class="k">Upscaler &amp; Preset</span><span class="v cyan">DLSS Balanced (Preset M) + CAS</span></li>
               <li><span class="k">Frame Generation</span><span class="v mint">HUD-less FSR 3.1.6</span></li>
-              <li><span class="k">Ray Tracing Mode</span><span class="v">Reduced (RTGI + Fast Trace)</span></li>
+              <li><span class="k">Ray Tracing Mode</span><span class="v">Reduced (RTGI + Med Sun)</span></li>
               <li><span class="k">Map / UI Pager</span><span class="v mint">100% Protected (&le;32 MiB)</span></li>
               <li><span class="k">Descriptor Guard</span><span class="v pink">Normalized &middot; 0 Leak</span></li>
               <li><span class="k">Pipeline Warmup</span><span class="v">Used-Only + Async PSO</span></li>
@@ -631,14 +631,14 @@
         <div class="bento">
           <article class="bento-card span-7 reveal">
             <span class="card-badge">FRAME GENERATION</span>
-            <h3>HUD-less FSR 3.1.6 + Hitch-Safe Pacer</h3>
+            <h3>HUD-less FSR 3.1.6 + Smooth Recovery Pacer</h3>
             <p>
-              Captures a clean color buffer right before the title's <code>INTERFACE_COMPOSITE</code> pass so the static minimap never corrupts optical flow behind vehicles. Paired with dynamic-resolution context reuse, PR #803 anchor pacing, and an 85 ms hitch-spike bypass.
+              Captures a clean color buffer before the interface composite so static HUD elements never corrupt vehicle motion vectors. Paired with a 4-slot copy ring (<code>COPY_SETS=4</code>), <code>8&ndash;67 ms</code> EMA interval smoothing, and slack-bounded recovery scheduling for tear-free 2x cadence.
             </p>
             <div class="pill-row">
               <span class="pill">hudless.rs Capture</span>
-              <span class="pill">Zero Vehicle Trails</span>
-              <span class="pill">Dynamic-Res Reuse</span>
+              <span class="pill">COPY_SETS=4 Ring</span>
+              <span class="pill">8&ndash;67 ms EMA Pacing</span>
               <span class="pill">PR #803 Pacer</span>
             </div>
           </article>
@@ -687,12 +687,12 @@
             <span class="card-badge">VISUALS &amp; AUDIO</span>
             <h3>Clean Shaders, Zero Green Ringing &amp; Crisp Audio</h3>
             <p>
-              Pairs DLSS Preset K with bounded CAS sharpening (eliminating neon-green dark-edge artifacts), fixes <code>v_interp_p2_f16</code> smoke/fire/blood particles, flushes SSE MXCSR FTZ/DAZ denormals to stop 30-min audio crackle, and adds Opus/PCM conversion + VXO2 overlap carry.
+              Pairs DLSS Balanced (Preset M) with bounded CAS ChromaScrub sharpening, enforces a &lt;1 px motion-blur floor &amp; skips broken tiled-shadow overrides (<code>#180</code> blocky outline fix), flushes SSE MXCSR FTZ/DAZ denormals, and adds Opus/PCM + VXO2 audio carry.
             </p>
             <div class="pill-row">
-              <span class="pill">DLSS Preset K + CAS</span>
-              <span class="pill">v_interp_p2_f16 Fix</span>
-              <span class="pill">MXCSR FTZ/DAZ</span>
+              <span class="pill">DLSS Preset M + CAS</span>
+              <span class="pill">Motion-Blur Floor</span>
+              <span class="pill">#180 Blocky Shadow Fix</span>
               <span class="pill">VXO2 Audio Carry</span>
             </div>
           </article>
@@ -923,9 +923,9 @@
         `<span class="c"># SHADDER v7.0 &mdash; 6 GB VRAM Laptop Profile (RTX 3060 / 4050)</span>`,
         `<span class="k">ConsoleProfile</span>      = <span class="v">series-s</span>`,
         `<span class="k">V4Resolution</span>        = <span class="v">1920x1080</span>`,
-        `<span class="k">V4DlssPreset</span>        = <span class="v">K</span>   <span class="c"># Crisp Transformer v1, zero green ringing</span>`,
-        `<span class="k">V4RayTracing</span>        = <span class="v">reduced</span> <span class="c"># Keeps RTGI lighting, cuts heavy RT shadows</span>`,
-        `<span class="k">V4StreamBudgetMb</span>    = <span class="v">1800</span> <span class="c"># Map/UI protected 100% via pager.rs</span>`,
+        `<span class="k">V4DlssPreset</span>        = <span class="v">M</span>   <span class="c"># DLSS 4.5 Balanced, crisp textures + CAS</span>`,
+        `<span class="k">V4RayTracing</span>        = <span class="v">reduced</span> <span class="c"># Keeps RTGI + Med Sun, cuts heavy local RT</span>`,
+        `<span class="k">V4StreamBudgetMb</span>    = <span class="v">2800</span> <span class="c"># Crisp world &amp; phone textures, zero thrash</span>`,
         `<span class="k">LARP_LOW_VRAM</span>       = <span class="v">1</span>   <span class="c"># 16/32/8 MiB slabs + 256 MiB twin-aware cap</span>`,
         `<span class="k">LARP_RT_FAST_TRACE</span>  = <span class="v">1</span>   <span class="c"># PREFER_FAST_TRACE static BLAS/TLAS</span>`,
         `<span class="k">LARP_SHARPEN_MODE</span>   = <span class="v">cas</span> <span class="c"># Bounded HDR sharpening</span>`,
@@ -935,9 +935,9 @@
         `<span class="c"># SHADDER v7.0 &mdash; 8 GB VRAM Profile (RTX 3070 / 4060 / RX 7600)</span>`,
         `<span class="k">ConsoleProfile</span>      = <span class="v">series-s</span>`,
         `<span class="k">V4Resolution</span>        = <span class="v">1920x1080</span>`,
-        `<span class="k">V4DlssPreset</span>        = <span class="v">K</span>`,
-        `<span class="k">V4RayTracing</span>        = <span class="v">full</span> <span class="c"># Full RTGI + RT directional shadows</span>`,
-        `<span class="k">V4StreamBudgetMb</span>    = <span class="v">2400</span>`,
+        `<span class="k">V4DlssPreset</span>        = <span class="v">M</span>`,
+        `<span class="k">V4RayTracing</span>        = <span class="v">reduced</span> <span class="c"># RTGI + Med Sun shadows</span>`,
+        `<span class="k">V4StreamBudgetMb</span>    = <span class="v">3200</span>`,
         `<span class="k">LARP_LOW_VRAM</span>       = <span class="v">1</span>   <span class="c"># Auto-enabled under 10 GiB budget</span>`,
         `<span class="k">LARP_RT_FAST_TRACE</span>  = <span class="v">1</span>`,
         `<span class="k">LARP_SHARPEN_MODE</span>   = <span class="v">cas</span>`,
