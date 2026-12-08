@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SHADDER Reloaded (v8.0) &mdash; Next-Gen PC Runtime &amp; Launcher</title>
-  <meta name="description" content="SHADDER Reloaded (v8.0) &mdash; Rebased on larp-dilih 1.2.3 with 6 GB/8 GB Low-VRAM Survival, Smooth FG Recovery Pacer, Sampler Prime, InterpHigh, and Portable WPF Launcher." />
+  <title>SHADDER v9.0 &mdash; Next-Gen PC Runtime &amp; Launcher</title>
+  <meta name="description" content="SHADDER v9.0 &mdash; DILIH 1.2.4 Shaders, PR #2811 NVIDIA Fix, WDDM Residency Priorities, Lock-Free Regions, Zero-Crackle Audio, 1-Click Verified MFG Unlocker for RTX 20/30, and 6 GB VRAM Survival." />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -100,8 +100,31 @@
     .brand-tag {
       font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 600;
       color: var(--cyan); background: rgba(0, 229, 255, 0.1);
-      border: 1px solid rgba(0, 229, 255, 0.25); padding: 2px 8px; border-radius: 999px;
+      border: 1px solid rgba(0, 229, 255, 0.25); padding: 2px 9px; border-radius: 999px;
+      white-space: nowrap;
     }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .menu-toggle {
+      display: none; align-items: center; justify-content: center;
+      width: 38px; height: 38px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text); cursor: pointer; transition: background 0.2s, border-color 0.2s;
+    }
+    .menu-toggle:hover { background: rgba(255, 59, 141, 0.16); border-color: rgba(255, 59, 141, 0.45); }
+    .mobile-drawer {
+      position: fixed; top: 76px; left: 16px; right: 16px; z-index: 99;
+      background: rgba(11, 9, 21, 0.94); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 22px;
+      padding: 14px; display: none; flex-direction: column; gap: 6px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a {
+      color: var(--text); text-decoration: none; font-size: 0.95rem; font-weight: 500;
+      padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.03);
+      transition: background 0.2s, color 0.2s;
+    }
+    .mobile-drawer a:hover { background: rgba(255, 59, 141, 0.14); color: #fff; }
     .nav-links {
       display: flex; align-items: center; gap: 28px;
     }
@@ -118,7 +141,7 @@
     }
     .btn-primary {
       background: var(--grad); color: #fff; padding: 11px 22px; border-radius: 999px;
-      font-size: 0.88rem; letter-spacing: 0.02em;
+      font-size: 0.88rem; letter-spacing: 0.02em; white-space: nowrap;
       box-shadow: 0 8px 28px rgba(255, 59, 141, 0.35);
     }
     .btn-primary::after {
@@ -186,7 +209,7 @@
     }
     h1 {
       font-family: 'Syne', sans-serif; font-weight: 800;
-      font-size: clamp(3rem, 6.2vw, 5.4rem);
+      font-size: clamp(2.35rem, 6.2vw, 5.4rem);
       line-height: 0.96; letter-spacing: -0.03em; margin-bottom: 24px;
     }
     .grad-text {
@@ -428,7 +451,7 @@
     }
 
     /* Quickstart Steps */
-    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
     .step-card {
       background: var(--card); border: 1px solid var(--card-border);
       border-radius: var(--radius); padding: 30px; position: relative;
@@ -467,12 +490,65 @@
       margin-top: 18px; font-size: 0.78rem; color: var(--dim); max-width: 820px;
     }
 
+    @media (hover: none) {
+      .cursor-glow { display: none; }
+    }
+
+    @media (max-width: 1080px) {
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
     @media (max-width: 980px) {
-      .hero-grid, .compare-grid, .term-body, .steps-grid { grid-template-columns: 1fr; }
+      .hero-grid, .compare-grid, .term-body { grid-template-columns: 1fr; }
       .span-7, .span-5, .span-6, .span-4 { grid-column: span 12; }
       .nav-links { display: none; }
-      section { padding: 80px 0; }
+      .menu-toggle { display: inline-flex; }
+      section { padding: 76px 0; }
+      .hero { padding: 112px 0 64px; min-height: auto; }
       .cta-banner { padding: 48px 24px; }
+    }
+
+    @media (max-width: 640px) {
+      .container { width: calc(100% - 28px); }
+      nav {
+        top: 12px; width: calc(100% - 24px);
+        padding: 9px 10px 9px 14px;
+      }
+      .brand { gap: 8px; }
+      .brand img { width: 26px; height: 26px; }
+      .brand-name { font-size: 0.92rem; letter-spacing: 0.11em; }
+      .brand-tag { font-size: 0.64rem; padding: 2px 7px; }
+      nav .btn-primary { padding: 9px 14px; font-size: 0.78rem; gap: 6px; }
+      nav .btn-primary svg { width: 15px; height: 15px; }
+      .eyebrow { font-size: 0.68rem; padding: 6px 12px; margin-bottom: 18px; }
+      .hero-sub { font-size: 0.96rem; margin-bottom: 26px; }
+      .hero-actions {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 28px;
+      }
+      .hero-actions .btn-primary { grid-column: 1 / -1; width: 100%; padding: 14px 20px; font-size: 0.94rem; }
+      .hero-actions .btn-ghost { width: 100%; padding: 12px 12px; font-size: 0.84rem; gap: 7px; }
+      .hero-meta {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 14px; padding-top: 20px;
+      }
+      .meta-item strong { font-size: 1.12rem; }
+      .telemetry-card { padding: 20px 16px; border-radius: 22px; }
+      .hud-top { flex-wrap: wrap; gap: 6px; font-size: 0.7rem; }
+      .hud-fps { font-size: 2rem; }
+      .hud-list li { flex-wrap: wrap; gap: 4px 10px; font-size: 0.72rem; }
+      .bento-card, .compare-box, .step-card { padding: 22px 18px; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .term-head { padding: 14px 16px; }
+      .term-body { padding: 18px 16px; gap: 20px; font-size: 0.74rem; }
+      .code-lines { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+      .hotkey { flex-wrap: wrap; gap: 6px; font-size: 0.76rem; }
+      .cta-actions { flex-direction: column; }
+      .cta-actions .btn { width: 100%; }
+      .foot-links { flex-wrap: wrap; gap: 12px 18px; }
+    }
+
+    @media (max-width: 400px) {
+      .brand-tag { display: none; }
     }
   </style>
 </head>
@@ -488,20 +564,32 @@
     <a class="brand" href="#top">
       <img src="assets/icon.png" alt="SHADDER Logo" />
       <span class="brand-name">SHADDER</span>
-      <span class="brand-tag">Reloaded v8.0</span>
+      <span class="brand-tag">v9.0</span>
     </a>
     <div class="nav-links">
       <a href="#architecture">Architecture</a>
       <a href="#vram">6 GB VRAM Lab</a>
       <a href="#profiles">Profiles</a>
-      <a href="#quickstart">Quickstart</a>
+      <a href="#quickstart">Quickstart &amp; MFG</a>
       <a href="https://discord.gg/wyNFTC5TtH" target="_blank" rel="noopener">Discord</a>
     </div>
-    <a class="btn btn-primary download-cta" href="https://github.com/shadder6/SHADDER/releases" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      <span>Download v8.0</span>
-    </a>
+    <div class="nav-actions">
+      <a class="btn btn-primary download-cta" href="https://github.com/shadder6/SHADDER/releases/tag/v9.0" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Download v9.0</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+    </div>
   </nav>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#architecture">01 // Architecture</a>
+    <a href="#vram">02 // 6 GB VRAM Lab</a>
+    <a href="#profiles">03 // Hardware Profiles</a>
+    <a href="#quickstart">04 // Quickstart &amp; MFG Unlocker</a>
+    <a href="https://discord.gg/wyNFTC5TtH" target="_blank" rel="noopener">Join Discord Community</a>
+  </div>
 
   <main id="top">
     <!-- HERO -->
@@ -514,14 +602,14 @@
           <div class="hero-copy">
             <div class="eyebrow hero-anim">
               <span class="pulse-dot"></span>
-              <span>SHADDER Reloaded &bull; Release v8.0</span>
+              <span>SHADDER &bull; Release v9.0</span>
             </div>
             <h1 class="hero-anim">
               SILKY PC PLAY.<br />
               <span class="grad-text">BUILT FOR 6GB+.</span>
             </h1>
             <p class="hero-sub hero-anim">
-              <strong>SHADDER Reloaded (v8.0)</strong> rebases cleanly on the #1 community-benchmarked <strong>larp-dilih 1.2.3</strong> core and fuses every proven 6 GB VRAM, visual-cleanliness, and pacing breakthrough from Hybrid v12, DelusionFix 1.6.0, GIMZZY v3.0, LarpNerr v2.0, and Project Luna &mdash; built to fly on <strong>6 GB RTX laptops &amp; 16 GB RAM</strong>.
+              <strong>SHADDER v9.0</strong> fuses <strong>larp-dilih 1.2.4</strong> updated shaders, <strong>PR #2811</strong> NVIDIA stale user-data fix, <strong>WDDM tiered residency priorities</strong>, lock-free memory ranges, zero-crackle audio cushions, post-tonemap SDR LumaSharpen, and a <strong>1-click SHA-256-verified MFG Unlocker installer</strong> for RTX 20/30 laptops &amp; 16 GB RAM PCs.
             </p>
             <div class="hero-actions hero-anim">
               <a class="btn btn-primary btn-lg magnetic download-cta" href="https://github.com/shadder6/SHADDER/releases" target="_blank" rel="noopener">
@@ -538,40 +626,40 @@
             </div>
             <div class="hero-meta hero-anim">
               <div class="meta-item">
-                <span>Core Footprint</span>
-                <strong>31.1 MB</strong>
+                <span>Release Package</span>
+                <strong>18.0 MB ZIP</strong>
               </div>
               <div class="meta-item">
                 <span>VRAM Slab Size</span>
-                <strong>16 / 32 MiB</strong>
+                <strong>8 / 16 / 32 MiB</strong>
               </div>
               <div class="meta-item">
-                <span>RAM Leak Guard</span>
-                <strong>0 GB Drift</strong>
+                <span>WDDM Priority</span>
+                <strong>Tiered HIGH</strong>
               </div>
               <div class="meta-item">
                 <span>Frame Gen</span>
-                <strong>HUD-less FSR</strong>
+                <strong>MVFG &amp; MFG</strong>
               </div>
             </div>
           </div>
 
           <div class="telemetry-card hero-anim" id="heroCard">
             <div class="hud-top">
-              <span class="hud-brand">SHADDER RELOADED // LIVE TELEMETRY</span>
+              <span class="hud-brand">SHADDER v9.0 // LIVE TELEMETRY</span>
               <span class="hud-keys">F9 HUD &middot; F10 MENU &middot; F11 FULL</span>
             </div>
             <div class="hud-fps-row">
               <div class="hud-fps">
                 <span id="liveFps">60</span>
-                <small>FPS (FSR 2x)</small>
+                <small>FPS (DLSS / MVFG 2x)</small>
               </div>
               <div class="hud-ms" id="liveMs">16.6 ms</div>
             </div>
             <div class="frametime-graph" id="ftGraph" aria-hidden="true"></div>
             <div class="hud-vram-label">
               <span>VRAM BUDGET (6 GB CLASS)</span>
-              <strong>4.3 / 4.9 GB GREEN</strong>
+              <strong>4.4 / 4.8 GB GREEN</strong>
             </div>
             <div class="vram-bar">
               <div class="vram-seg" style="width:24%;background:#f59e0b"></div>
@@ -581,12 +669,12 @@
               <div class="vram-seg" style="width:9%;background:#ff3b8d"></div>
             </div>
             <ul class="hud-list">
-              <li><span class="k">Upscaler &amp; Preset</span><span class="v cyan">DLSS Balanced (Preset M) + CAS</span></li>
-              <li><span class="k">Frame Generation</span><span class="v mint">HUD-less FSR 3.1.6</span></li>
-              <li><span class="k">Ray Tracing Mode</span><span class="v">Reduced (RTGI + Med Sun)</span></li>
-              <li><span class="k">Map / UI Pager</span><span class="v mint">100% Protected (&le;32 MiB)</span></li>
-              <li><span class="k">Descriptor Guard</span><span class="v pink">Normalized &middot; 0 Leak</span></li>
-              <li><span class="k">Pipeline Warmup</span><span class="v">Used-Only + Async PSO</span></li>
+              <li><span class="k">Upscaler &amp; Sharpen</span><span class="v cyan">DLSS Balanced (M) + SDR Luma</span></li>
+              <li><span class="k">Frame Generation</span><span class="v mint">MVFG 2x / DLSS + MFG Unlocker</span></li>
+              <li><span class="k">NVIDIA Fix &amp; Shaders</span><span class="v">PR #2811 + 85 dilih 1.2.4 DXIL</span></li>
+              <li><span class="k">WDDM Residency</span><span class="v mint">RT/DS/Alias Pool HIGH</span></li>
+              <li><span class="k">Audio Cushion</span><span class="v pink">160 ms XMA &middot; 80 ms WASAPI</span></li>
+              <li><span class="k">Fullscreen &amp; Warmup</span><span class="v">Edge-to-Edge F11 + Used-Only</span></li>
             </ul>
           </div>
         </div>
@@ -596,24 +684,24 @@
     <!-- MARQUEE -->
     <div class="marquee-wrap">
       <div class="marquee">
-        <span>HUD-less FSR 3.1.6 Frame Gen</span>
-        <span>16 / 32 / 8 MiB D3D12MA Slabs</span>
-        <span>Zero 16.7 GB Descriptor RAM Leak</span>
-        <span>PR #615 Lock-Free GPU Fast Paths</span>
-        <span>5s Full GPU Drain Eliminated</span>
-        <span>Targeted RT UAV Barriers</span>
-        <span>MXCSR FTZ/DAZ Audio Denormals</span>
-        <span>Map Freeze Protection</span>
-        <span>Frameless Borderless Fullscreen</span>
-        <span>HUD-less FSR 3.1.6 Frame Gen</span>
-        <span>16 / 32 / 8 MiB D3D12MA Slabs</span>
-        <span>Zero 16.7 GB Descriptor RAM Leak</span>
-        <span>PR #615 Lock-Free GPU Fast Paths</span>
-        <span>5s Full GPU Drain Eliminated</span>
-        <span>Targeted RT UAV Barriers</span>
-        <span>MXCSR FTZ/DAZ Audio Denormals</span>
-        <span>Map Freeze Protection</span>
-        <span>Frameless Borderless Fullscreen</span>
+        <span>1-Click Verified MFG Unlocker (RTX 20/30)</span>
+        <span>PR #2811 NVIDIA Black/Flicker Fix</span>
+        <span>WDDM Tiered Residency Priorities</span>
+        <span>Lock-Free Memory Range Seqlock</span>
+        <span>8 / 16 / 32 MiB Low-VRAM Slabs</span>
+        <span>Zero-Halo Post-Tonemap LumaSharpen</span>
+        <span>160 ms XMA + 80 ms WASAPI Audio Cushion</span>
+        <span>85 Bundled dilih 1.2.4 Replacement Shaders</span>
+        <span>Edge-to-Edge Borderless Fullscreen</span>
+        <span>1-Click Verified MFG Unlocker (RTX 20/30)</span>
+        <span>PR #2811 NVIDIA Black/Flicker Fix</span>
+        <span>WDDM Tiered Residency Priorities</span>
+        <span>Lock-Free Memory Range Seqlock</span>
+        <span>8 / 16 / 32 MiB Low-VRAM Slabs</span>
+        <span>Zero-Halo Post-Tonemap LumaSharpen</span>
+        <span>160 ms XMA + 80 ms WASAPI Audio Cushion</span>
+        <span>85 Bundled dilih 1.2.4 Replacement Shaders</span>
+        <span>Edge-to-Edge Borderless Fullscreen</span>
       </div>
     </div>
 
@@ -631,55 +719,55 @@
         <div class="bento">
           <article class="bento-card span-7 reveal">
             <span class="card-badge">FRAME GENERATION</span>
-            <h3>HUD-less FSR 3.1.6 + Smooth Recovery Pacer</h3>
+            <h3>Zero-Trail MVFG &amp; 1-Click Verified MFG Unlocker</h3>
             <p>
-              Captures a clean color buffer before the interface composite so static HUD elements never corrupt vehicle motion vectors. Paired with a 4-slot copy ring (<code>COPY_SETS=4</code>), <code>8&ndash;67 ms</code> EMA interval smoothing, and slack-bounded recovery scheduling for tear-free 2x cadence.
+              Ships with zero-trail built-in <strong>MVFG 2x&ndash;4x</strong> out of the box plus a <strong>1-click double-SHA-256-verified MFG Unlocker installer</strong> inside <code>Shadder.exe</code> so RTX 20/30 laptops &amp; desktops can run smooth NVIDIA Streamline DLSS Frame Generation (press <code>Backspace</code> in-game) with zero car-driving trails.
             </p>
             <div class="pill-row">
-              <span class="pill">hudless.rs Capture</span>
-              <span class="pill">COPY_SETS=4 Ring</span>
-              <span class="pill">8&ndash;67 ms EMA Pacing</span>
-              <span class="pill">PR #803 Pacer</span>
+              <span class="pill">MVFG 2x&ndash;4x Built-In</span>
+              <span class="pill">1-Click MFG Installer</span>
+              <span class="pill">Streamline 2.14.16</span>
+              <span class="pill">Zero Car Ghosting</span>
             </div>
           </article>
 
           <article class="bento-card span-5 reveal">
             <span class="card-badge mint">6 GB / 8 GB VRAM</span>
-            <h3>Tight Slabs &amp; Twin-Aware Caps</h3>
+            <h3>WDDM Residency &amp; Tight 8/16/32 MiB Slabs</h3>
             <p>
-              Cuts D3D12MA texture slabs to 16/32/8 MiB with <code>STRATEGY_MIN_MEMORY</code>, bounds shadow copies + twins under 256 MiB, clamps loose windows away from GPU-owned memory, and preserves Map/UI pools at 100%.
+              Assigns <code>D3D12_RESIDENCY_PRIORITY_HIGH</code> to render targets, depth twins, FG surfaces, alias pool, and card heaps so WDDM never pages frame targets across PCIe, paired with <code>8/16/32 MiB</code> D3D12MA pools and tight spare caps.
             </p>
             <div class="pill-row">
-              <span class="pill">16/32/8 MiB Slabs</span>
-              <span class="pill">LARP_LOW_VRAM=1</span>
-              <span class="pill">Map Fix (pager.rs)</span>
+              <span class="pill">residency.rs HIGH</span>
+              <span class="pill">8/16/32 MiB Slabs</span>
+              <span class="pill">SPARES_TIGHT = 2</span>
             </div>
           </article>
 
           <article class="bento-card span-5 reveal">
-            <span class="card-badge cyan">ZERO RAM LEAKS</span>
-            <h3>Long-Session Stability on 16 GB</h3>
+            <span class="card-badge cyan">CLEAN VISUALS</span>
+            <h3>PR #2811, dilih 1.2.4 Shaders &amp; Zero-Halo Sharpening</h3>
             <p>
-              Normalizes uninitialized stack padding in placed SRV/UAV descriptors (eliminating the 16.7 GB 70-minute RAM leak), gates debug <code>BTreeSet</code> trackers, caps compiler workers to 4 on 16 GB PCs, and recovers cleanly from <code>E_OUTOFMEMORY</code>.
+              Bundles all 85 updated <code>dilih 1.2.4</code> replacement shaders (water volumetrics, lamp shadows, composite) + <strong>PR #2811</strong> (<code>USER_ZERO</code> fixing NVIDIA black/flickering objects) + post-tonemap <code>LARP_LUMASHARPEN</code> so night edges never halo red, green, or blue.
             </p>
             <div class="pill-row">
-              <span class="pill">normalize_placed_desc</span>
-              <span class="pill">4-Worker RAM Cap</span>
-              <span class="pill">PR #849 OOM Retry</span>
+              <span class="pill">PR #2811 USER_ZERO</span>
+              <span class="pill">85 Bundled DXIL</span>
+              <span class="pill">SDR LumaSharpen</span>
             </div>
           </article>
 
           <article class="bento-card span-7 reveal">
-            <span class="card-badge gold">STUTTER ELIMINATION</span>
-            <h3>Lock-Free Contention Removal &amp; Targeted Barriers</h3>
+            <span class="card-badge gold">STUTTER &amp; AUDIO FIX</span>
+            <h3>Lock-Free Ranges, Zero-Crackle Audio &amp; Full-Res Characters</h3>
             <p>
-              Removes the periodic 5-second full GPU drain in <code>sweep()</code>, replaces global NULL RT UAV barriers with per-resource barriers, enables <code>PREFER_FAST_TRACE</code> BVH builds, coalesces sparse tile unmaps, and caps descriptor spin-waits at 32 loops.
+              Ports lock-free <code>OwnedFast</code> seqlock memory checks (<code>regions.rs</code>), boosts XMA/WASAPI buffers (<code>160 ms / 120 ms / 80 ms</code>) with <code>AboveNormal</code> priority to kill audio crackling, and forces <code>texture_detail=full</code> + <code>ped_max_texture_quality=high</code> for crisp faces, hands, and buildings.
             </p>
             <div class="pill-row">
-              <span class="pill">No 5s GPU Drain</span>
-              <span class="pill">Per-Resource RT Barriers</span>
-              <span class="pill">PR #615 Sparse Coalescing</span>
-              <span class="pill">PR #497 Spin Cap</span>
+              <span class="pill">Lock-Free regions.rs</span>
+              <span class="pill">160ms XMA / 80ms WASAPI</span>
+              <span class="pill">Ped Texture High</span>
+              <span class="pill">LARP_WATER_CLEAR=1</span>
             </div>
           </article>
 
@@ -721,7 +809,7 @@
           <span class="sec-kicker">02 // 6 GB &amp; 16 GB Hardware Discipline</span>
           <h2>Built for real laptops,<br />not just 24 GB flagship rigs.</h2>
           <p class="sec-desc">
-            Standard builds assume 12&ndash;24 GB of VRAM and 32 GB of system RAM. SHADDER Reloaded actively trims hidden pools, uses 32 MiB low-VRAM slabs, caps copy/shadow budgets, and keeps your memory graph firmly in the green.
+            Standard builds assume 12&ndash;24 GB of VRAM and 32 GB of system RAM. SHADDER v9.0 actively trims hidden pools, uses 32 MiB low-VRAM slabs, caps copy/shadow budgets, and keeps your memory graph firmly in the green.
           </p>
         </div>
 
@@ -751,7 +839,7 @@
 
           <div class="compare-box shadder reveal">
             <h3>
-              <span>SHADDER Reloaded v8.0</span>
+              <span>SHADDER v9.0</span>
               <span style="font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--mint);">TUNED &amp; STABLE</span>
             </h3>
             <div class="meter-row">
@@ -782,7 +870,7 @@
           <span class="sec-kicker">03 // Smart Hardware Profiles</span>
           <h2>Dialed in out of the box.</h2>
           <p class="sec-desc">
-            Switch between recommended SHADDER Reloaded presets depending on your GPU VRAM class. Every setting stays authoritative in <code>settings.ini</code> and can be tuned live via <code>F10</code>.
+            Switch between recommended SHADDER v9.0 presets depending on your GPU VRAM class. Every setting stays authoritative in <code>settings.ini</code> and can be tuned live via <code>F10</code>.
           </p>
         </div>
 
@@ -824,18 +912,23 @@
         <div class="steps-grid">
           <div class="step-card reveal">
             <span class="step-num">01</span>
-            <h3>Grab SHADDER Reloaded</h3>
-            <p>Download the latest clean <code>SHADDER Reloaded (v8.0)</code> release straight from GitHub Releases and extract it into any fast SSD folder.</p>
+            <h3>Grab SHADDER v9.0</h3>
+            <p>Download <code>SHADDER-v9.0-Windows.zip</code> from GitHub Releases and extract the entire folder (including <code>engine-v4\shader-replace\</code>) onto an SSD.</p>
           </div>
           <div class="step-card reveal">
             <span class="step-num">02</span>
-            <h3>Run Install-Upscalers</h3>
-            <p>Double-click <code>Install-Upscalers.cmd</code> once to pull official SHA-256-verified NVIDIA DLSS and AMD FidelityFX FSR 3.1.6 libraries straight from NVIDIA &amp; AMD.</p>
+            <h3>Install Official SDKs</h3>
+            <p>Double-click <code>Install-Upscalers.cmd</code> once to pull official SHA-256-verified NVIDIA DLSS, AMD FSR 3.1.6, and NVIDIA Streamline 2.14.16 directly from NVIDIA &amp; AMD.</p>
           </div>
           <div class="step-card reveal">
             <span class="step-num">03</span>
-            <h3>Launch Shadder.exe</h3>
-            <p>Open <code>Shadder.exe</code>, point it to your legal game folder, pick your preset, and hit Play. Press <code>F11</code> for fullscreen and <code>F10</code> for live tuning.</p>
+            <h3>1-Click MFG (RTX 20/30)</h3>
+            <p>Optional for RTX 20/30 GPUs: in <code>Shadder.exe</code> &rarr; <strong>Display &amp; DLSS</strong>, click <strong>Install / Update MFG Unlocker</strong> (verifies SHA-256 &amp; enables zero-trail DLSS Frame Gen; press <code>Backspace</code> in-game).</p>
+          </div>
+          <div class="step-card reveal">
+            <span class="step-num">04</span>
+            <h3>Launch &amp; Drive</h3>
+            <p>Point <code>Shadder.exe</code> to your legal <code>game_scarlett_master.exe</code>, pick your VRAM preset, and click <strong>PLAY</strong>. Press <code>F11</code> for borderless fullscreen and <code>F10</code> for live tuning.</p>
           </div>
         </div>
       </div>
@@ -845,15 +938,15 @@
     <section>
       <div class="container">
         <div class="cta-banner reveal">
-          <span class="sec-kicker" style="color:var(--cyan)">READY TO EXPERIENCE SHADDER RELOADED?</span>
+          <span class="sec-kicker" style="color:var(--cyan)">READY TO EXPERIENCE SHADDER v9.0?</span>
           <h2>Download from GitHub Releases.</h2>
           <p>
-            Grab the latest clean <strong>SHADDER Reloaded (v8.0)</strong> portable launcher &amp; runtime, read <code>HOW-TO-PLAY.txt</code>, and start driving in minutes.
+            Grab the complete <strong>SHADDER v9.0</strong> portable launcher &amp; runtime (now bundling all 85 updated replacement shaders), read <code>HOW-TO-PLAY.txt</code>, and start driving in minutes.
           </p>
           <div class="cta-actions">
-            <a class="btn btn-primary btn-lg magnetic download-cta" href="https://github.com/shadder6/SHADDER/releases" target="_blank" rel="noopener">
+            <a class="btn btn-primary btn-lg magnetic download-cta" href="https://github.com/shadder6/SHADDER/releases/tag/v9.0" target="_blank" rel="noopener">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              <span>Download SHADDER Reloaded</span>
+              <span>Download SHADDER v9.0</span>
             </a>
             <a class="btn btn-ghost magnetic" href="https://discord.gg/wyNFTC5TtH" target="_blank" rel="noopener">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
@@ -874,7 +967,7 @@
         <div class="brand">
           <img src="assets/icon.png" alt="SHADDER" />
           <span class="brand-name">SHADDER</span>
-          <span class="brand-tag">Reloaded v8.0</span>
+          <span class="brand-tag">v9.0</span>
         </div>
         <div class="foot-links">
           <a href="#architecture">Architecture</a>
@@ -892,11 +985,27 @@
   </footer>
 
   <script>
-    const GITHUB_RELEASES_URL = "https://github.com/shadder6/SHADDER/releases";
+    const GITHUB_RELEASES_URL = "https://github.com/shadder6/SHADDER/releases/tag/v9.0";
 
     document.querySelectorAll(".download-cta").forEach((el) => {
       el.setAttribute("href", GITHUB_RELEASES_URL);
     });
+
+    // Mobile drawer menu toggle
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileDrawer = document.getElementById("mobileDrawer");
+    if (menuToggle && mobileDrawer) {
+      menuToggle.addEventListener("click", () => {
+        const open = mobileDrawer.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(open));
+      });
+      mobileDrawer.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileDrawer.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
 
     // Live frametime bar visualizer
     const ftGraph = document.getElementById("ftGraph");
@@ -920,38 +1029,35 @@
     // Interactive Hardware Profile Switcher
     const PROFILES = {
       "6gb": [
-        `<span class="c"># SHADDER Reloaded v8.0 &mdash; 6 GB VRAM Laptop Profile (RTX 3060 / 4050)</span>`,
+        `<span class="c"># SHADDER v9.0 &mdash; 6 GB VRAM Laptop Profile (RTX 3060 / 4050)</span>`,
         `<span class="k">ConsoleProfile</span>      = <span class="v">series-s</span>`,
         `<span class="k">V4Resolution</span>        = <span class="v">1920x1080</span>`,
-        `<span class="k">V4DlssPreset</span>        = <span class="v">K</span>   <span class="c"># Clean upscaler preset, no green/red outlines</span>`,
-        `<span class="k">V4StreamBudgetMb</span>    = <span class="v">2400</span> <span class="c"># Crisp world &amp; interior textures, green VRAM</span>`,
-        `<span class="k">LARP_COPY_SLABS_CARD_MB</span> = <span class="v">256</span> <span class="c"># 32 MiB slabs + 256 MiB low-VRAM card cap</span>`,
-        `<span class="k">LARP_WC_KEEP</span>        = <span class="v">0</span>   <span class="c"># Safe 16 GB RAM mode (no stale-page hazard)</span>`,
-        `<span class="k">LARP_EVEN_PACING</span>    = <span class="v">1</span>   <span class="c"># Hybrid precise_sleep + smooth FG recovery</span>`,
-        `<span class="k">LARP_SHARPEN_MODE</span>   = <span class="v">cas</span> <span class="c"># Linear-HDR ChromaScrub + CAS (0.3)</span>`,
-        `<span class="k">FrameGeneration</span>     = <span class="v">fsr 2x (HUD-less, smooth 8..67 ms EMA pacer)</span>`
+        `<span class="k">V4DlssPreset</span>        = <span class="v">M</span>   <span class="c"># Balanced/Perf Transformer + SDR LumaSharpen</span>`,
+        `<span class="k">V4TextureDetail</span>     = <span class="v">full</span> <span class="c"># Crisp faces, hands &amp; buildings + ped High</span>`,
+        `<span class="k">V4StreamBudgetMb</span>    = <span class="v">2400</span> <span class="c"># 8/16/32 MiB D3D12MA slabs + WDDM HIGH</span>`,
+        `<span class="k">LARP_LUMASHARPEN</span>    = <span class="v">0.45</span> <span class="c"># Post-tonemap SDR sharpen (zero blue/red halos)</span>`,
+        `<span class="k">LARP_AUDIO_BUFFER_MS</span>= <span class="v">160</span>  <span class="c"># + 80 ms WASAPI cushion (zero audio crackle)</span>`,
+        `<span class="k">FrameGeneration</span>     = <span class="v">mvfg 2x (or dlss 2x via 1-Click MFG Unlocker!)</span>`
       ],
       "8gb": [
-        `<span class="c"># SHADDER Reloaded v8.0 &mdash; 8 GB VRAM Profile (RTX 3070 / 4060 / RX 7600)</span>`,
+        `<span class="c"># SHADDER v9.0 &mdash; 8 GB VRAM Profile (RTX 3070 / 4060 / RX 7600)</span>`,
         `<span class="k">ConsoleProfile</span>      = <span class="v">series-s</span>`,
         `<span class="k">V4Resolution</span>        = <span class="v">1920x1080</span>`,
         `<span class="k">V4DlssPreset</span>        = <span class="v">M</span>`,
-        `<span class="k">V4StreamBudgetMb</span>    = <span class="v">2800</span>`,
-        `<span class="k">LARP_EVEN_PACING</span>    = <span class="v">1</span>   <span class="c"># Smooth pacing + 32 MiB low-VRAM slabs</span>`,
-        `<span class="k">LARP_RT_FAST_TRACE</span>  = <span class="v">1</span>`,
-        `<span class="k">LARP_SHARPEN_MODE</span>   = <span class="v">cas</span>`,
-        `<span class="k">FrameGeneration</span>     = <span class="v">fsr 2x (or DLSS-G on RTX 40+)</span>`
+        `<span class="k">V4StreamBudgetMb</span>    = <span class="v">2600</span>`,
+        `<span class="k">LARP_RESIDENCY_PRIORITY</span> = <span class="v">1</span> <span class="c"># Tiered WDDM residency + lock-free regions</span>`,
+        `<span class="k">LARP_LUMASHARPEN</span>    = <span class="v">0.45</span>`,
+        `<span class="k">FrameGeneration</span>     = <span class="v">mvfg 2x or dlss 2x (MFG Unlocker on RTX 30)</span>`
       ],
       "12gb": [
-        `<span class="c"># SHADDER Reloaded v8.0 &mdash; 12 GB+ High-End Profile (RTX 4070+ / 50 Series)</span>`,
+        `<span class="c"># SHADDER v9.0 &mdash; 12 GB+ High-End Profile (RTX 4070+ / 50 Series)</span>`,
         `<span class="k">ConsoleProfile</span>      = <span class="v">series-x</span>`,
         `<span class="k">V4Resolution</span>        = <span class="v">2560x1440 / 3840x2160</span>`,
         `<span class="k">V4DlssPreset</span>        = <span class="v">M</span>`,
         `<span class="k">V4StreamBudgetMb</span>    = <span class="v">default</span>`,
-        `<span class="k">LARP_EVEN_PACING</span>    = <span class="v">1</span>`,
-        `<span class="k">LARP_RT_FAST_TRACE</span>  = <span class="v">1</span>`,
-        `<span class="k">LARP_WARM</span>           = <span class="v">used</span>`,
-        `<span class="k">FrameGeneration</span>     = <span class="v">dlss 2x/4x or HUD-less fsr 2x</span>`
+        `<span class="k">LARP_HEAP_AHEAD</span>     = <span class="v">1</span>   <span class="c"># Background heap pre-alloc on 10+ GB cards</span>`,
+        `<span class="k">LARP_RESIDENCY_PRIORITY</span> = <span class="v">1</span>`,
+        `<span class="k">FrameGeneration</span>     = <span class="v">dlss 2x/4x (Streamline) or mvfg 2x</span>`
       ]
     };
     const profileCode = document.getElementById("profileCode");
