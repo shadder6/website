@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SHADDER v9.0 &mdash; Next-Gen PC Runtime &amp; Launcher</title>
-  <meta name="description" content="SHADDER v9.0 &mdash; DILIH 1.2.4 Shaders, PR #2811 NVIDIA Fix, WDDM Residency Priorities, Lock-Free Regions, Zero-Crackle Audio, 1-Click Verified MFG Unlocker for RTX 20/30, and 6 GB VRAM Survival." />
+  <title>SHADDER v10.0 &mdash; Next-Gen GTA VI PC Runtime &amp; Launcher</title>
+  <meta name="description" content="SHADDER v10.0 &mdash; Native >=720p/800p internal rendering, DLSS + XeSS 3.0 + FSR 3.1.6 with 2x/3x/4x Multi-Frame Generation on RTX 20/30/40/50, Ultimate Edition unlocked, built-in Trainer Mod Menu, glassmorphic F9/F10 overlays, and 6 GB VRAM optimization." />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -564,19 +564,19 @@
     <a class="brand" href="#top">
       <img src="assets/icon.png" alt="SHADDER Logo" />
       <span class="brand-name">SHADDER</span>
-      <span class="brand-tag">v9.0</span>
+      <span class="brand-tag">v10.0</span>
     </a>
     <div class="nav-links">
       <a href="#architecture">Architecture</a>
       <a href="#vram">6 GB VRAM Lab</a>
       <a href="#profiles">Profiles</a>
-      <a href="#quickstart">Quickstart &amp; MFG</a>
+      <a href="#quickstart">Quickstart</a>
       <a href="https://discord.gg/wyNFTC5TtH" target="_blank" rel="noopener">Discord</a>
     </div>
     <div class="nav-actions">
-      <a class="btn btn-primary download-cta" href="https://github.com/shadder6/SHADDER/releases/tag/v9.0" target="_blank" rel="noopener">
+      <a class="btn btn-primary download-cta" href="https://github.com/shadder6/SHADDER/releases/tag/v10.0" target="_blank" rel="noopener">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        <span>Download v9.0</span>
+        <span>Download v10.0</span>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
@@ -587,7 +587,7 @@
     <a href="#architecture">01 // Architecture</a>
     <a href="#vram">02 // 6 GB VRAM Lab</a>
     <a href="#profiles">03 // Hardware Profiles</a>
-    <a href="#quickstart">04 // Quickstart &amp; MFG Unlocker</a>
+    <a href="#quickstart">04 // Quickstart &amp; Controls</a>
     <a href="https://discord.gg/wyNFTC5TtH" target="_blank" rel="noopener">Join Discord Community</a>
   </div>
 
@@ -602,14 +602,14 @@
           <div class="hero-copy">
             <div class="eyebrow hero-anim">
               <span class="pulse-dot"></span>
-              <span>SHADDER &bull; Release v9.0</span>
+              <span>SHADDER &bull; Release v10.0</span>
             </div>
             <h1 class="hero-anim">
-              SILKY PC PLAY.<br />
+              NEXT-GEN PC PLAY.<br />
               <span class="grad-text">BUILT FOR 6GB+.</span>
             </h1>
             <p class="hero-sub hero-anim">
-              <strong>SHADDER v9.0</strong> fuses <strong>larp-dilih 1.2.4</strong> updated shaders, <strong>PR #2811</strong> NVIDIA stale user-data fix, <strong>WDDM tiered residency priorities</strong>, lock-free memory ranges, zero-crackle audio cushions, post-tonemap SDR LumaSharpen, and a <strong>1-click SHA-256-verified MFG Unlocker installer</strong> for RTX 20/30 laptops &amp; 16 GB RAM PCs.
+              <strong>SHADDER v10.0</strong> delivers a completely rebuilt high-efficiency PC runtime &amp; modern glassmorphic launcher: crisp <strong>&ge;720p/800p internal rendering</strong> (no blurry 540p), built-in <strong>DLSS, Intel XeSS 3.0 &amp; AMD FSR 3.1.6</strong> with <strong>2x/3x/4x Multi-Frame Generation</strong> on RTX 20/30/40/50, <strong>Ultimate Edition + Mod Menu unlocked</strong>, native <strong>16:10 &amp; Ultrawide</strong> support, and disciplined <strong>6 GB VRAM streaming</strong>.
             </p>
             <div class="hero-actions hero-anim">
               <a class="btn btn-primary btn-lg magnetic download-cta" href="https://github.com/shadder6/SHADDER/releases" target="_blank" rel="noopener">
@@ -626,40 +626,40 @@
             </div>
             <div class="hero-meta hero-anim">
               <div class="meta-item">
-                <span>Release Package</span>
-                <strong>18.0 MB ZIP</strong>
+                <span>Upscalers &amp; FG</span>
+                <strong>DLSS &bull; XeSS &bull; FSR</strong>
               </div>
               <div class="meta-item">
-                <span>VRAM Slab Size</span>
-                <strong>8 / 16 / 32 MiB</strong>
-              </div>
-              <div class="meta-item">
-                <span>WDDM Priority</span>
-                <strong>Tiered HIGH</strong>
+                <span>Internal Base</span>
+                <strong>&ge;720p / 800p</strong>
               </div>
               <div class="meta-item">
                 <span>Frame Gen</span>
-                <strong>MVFG &amp; MFG</strong>
+                <strong>2x / 3x / 4x MFG</strong>
+              </div>
+              <div class="meta-item">
+                <span>Editions &amp; Mods</span>
+                <strong>Ultimate + Trainer</strong>
               </div>
             </div>
           </div>
 
           <div class="telemetry-card hero-anim" id="heroCard">
             <div class="hud-top">
-              <span class="hud-brand">SHADDER v9.0 // LIVE TELEMETRY</span>
-              <span class="hud-keys">F9 HUD &middot; F10 MENU &middot; F11 FULL</span>
+              <span class="hud-brand">SHADDER v10.0 // LIVE TELEMETRY</span>
+              <span class="hud-keys">F9 HUD &middot; F10 MENU &middot; F7 1ST-PERSON</span>
             </div>
             <div class="hud-fps-row">
               <div class="hud-fps">
                 <span id="liveFps">60</span>
-                <small>FPS (DLSS / MVFG 2x)</small>
+                <small>FPS (DLSS / XeSS MFG)</small>
               </div>
               <div class="hud-ms" id="liveMs">16.6 ms</div>
             </div>
             <div class="frametime-graph" id="ftGraph" aria-hidden="true"></div>
             <div class="hud-vram-label">
               <span>VRAM BUDGET (6 GB CLASS)</span>
-              <strong>4.4 / 4.8 GB GREEN</strong>
+              <strong>4.5 / 4.8 GB GREEN</strong>
             </div>
             <div class="vram-bar">
               <div class="vram-seg" style="width:24%;background:#f59e0b"></div>
@@ -669,12 +669,12 @@
               <div class="vram-seg" style="width:9%;background:#ff3b8d"></div>
             </div>
             <ul class="hud-list">
-              <li><span class="k">Upscaler &amp; Sharpen</span><span class="v cyan">DLSS Balanced (M) + SDR Luma</span></li>
-              <li><span class="k">Frame Generation</span><span class="v mint">MVFG 2x / DLSS + MFG Unlocker</span></li>
-              <li><span class="k">NVIDIA Fix &amp; Shaders</span><span class="v">PR #2811 + 85 dilih 1.2.4 DXIL</span></li>
-              <li><span class="k">WDDM Residency</span><span class="v mint">RT/DS/Alias Pool HIGH</span></li>
-              <li><span class="k">Audio Cushion</span><span class="v pink">160 ms XMA &middot; 80 ms WASAPI</span></li>
-              <li><span class="k">Fullscreen &amp; Warmup</span><span class="v">Edge-to-Edge F11 + Used-Only</span></li>
+              <li><span class="k">Upscaler &amp; Sharpen</span><span class="v cyan">DLSS Quality (E) + HDR-Safe RCAS</span></li>
+              <li><span class="k">Frame Generation</span><span class="v mint">DLSS 2x-4x MFG &bull; XeSS 3.0 &bull; FSR</span></li>
+              <li><span class="k">Shaders &amp; RT</span><span class="v">95 Bundled DXIL + RT Memory Saver</span></li>
+              <li><span class="k">In-Game Overlays</span><span class="v mint">Alpha-Blended Glass F9 &amp; F10</span></li>
+              <li><span class="k">Extras Unlocked</span><span class="v pink">Ultimate Edition + Trainer Menu</span></li>
+              <li><span class="k">Display &amp; Aspect</span><span class="v">16:10 / 16:9 / 21:9 Native Fullscreen</span></li>
             </ul>
           </div>
         </div>
@@ -684,24 +684,24 @@
     <!-- MARQUEE -->
     <div class="marquee-wrap">
       <div class="marquee">
-        <span>1-Click Verified MFG Unlocker (RTX 20/30)</span>
-        <span>PR #2811 NVIDIA Black/Flicker Fix</span>
-        <span>WDDM Tiered Residency Priorities</span>
-        <span>Lock-Free Memory Range Seqlock</span>
-        <span>8 / 16 / 32 MiB Low-VRAM Slabs</span>
-        <span>Zero-Halo Post-Tonemap LumaSharpen</span>
-        <span>160 ms XMA + 80 ms WASAPI Audio Cushion</span>
-        <span>85 Bundled dilih 1.2.4 Replacement Shaders</span>
-        <span>Edge-to-Edge Borderless Fullscreen</span>
-        <span>1-Click Verified MFG Unlocker (RTX 20/30)</span>
-        <span>PR #2811 NVIDIA Black/Flicker Fix</span>
-        <span>WDDM Tiered Residency Priorities</span>
-        <span>Lock-Free Memory Range Seqlock</span>
-        <span>8 / 16 / 32 MiB Low-VRAM Slabs</span>
-        <span>Zero-Halo Post-Tonemap LumaSharpen</span>
-        <span>160 ms XMA + 80 ms WASAPI Audio Cushion</span>
-        <span>85 Bundled dilih 1.2.4 Replacement Shaders</span>
-        <span>Edge-to-Edge Borderless Fullscreen</span>
+        <span>DLSS + XeSS 3.0 + FSR 3.1.6 All-In-One</span>
+        <span>Native 2x / 3x / 4x MFG on RTX 20 &amp; 30</span>
+        <span>&ge;720p / 800p Base Render (No Blurry 540p)</span>
+        <span>True Glassmorphic F9 HUD &amp; F10 Settings Menu</span>
+        <span>Ultimate Edition &amp; Vice City Pack Unlocked</span>
+        <span>Built-In In-Game Trainer Mod Menu (1-Click Toggle)</span>
+        <span>BMI2 BC7 + libdeflate 1.27 DirectStorage Streaming</span>
+        <span>Native 16:10, 16:9 &amp; 21:9 Ultrawide Support</span>
+        <span>HDR-Safe Anti-Flashbang RCAS &amp; CAS Sharpening</span>
+        <span>DLSS + XeSS 3.0 + FSR 3.1.6 All-In-One</span>
+        <span>Native 2x / 3x / 4x MFG on RTX 20 &amp; 30</span>
+        <span>&ge;720p / 800p Base Render (No Blurry 540p)</span>
+        <span>True Glassmorphic F9 HUD &amp; F10 Settings Menu</span>
+        <span>Ultimate Edition &amp; Vice City Pack Unlocked</span>
+        <span>Built-In In-Game Trainer Mod Menu (1-Click Toggle)</span>
+        <span>BMI2 BC7 + libdeflate 1.27 DirectStorage Streaming</span>
+        <span>Native 16:10, 16:9 &amp; 21:9 Ultrawide Support</span>
+        <span>HDR-Safe Anti-Flashbang RCAS &amp; CAS Sharpening</span>
       </div>
     </div>
 
@@ -718,84 +718,84 @@
 
         <div class="bento">
           <article class="bento-card span-7 reveal">
-            <span class="card-badge">FRAME GENERATION</span>
-            <h3>Zero-Trail MVFG &amp; 1-Click Verified MFG Unlocker</h3>
+            <span class="card-badge">UPSCALING &amp; MULTI-FRAME GEN</span>
+            <h3>All-In-One DLSS, XeSS 3.0 &amp; FSR 3.1.6 + RTX 20/30 MFG</h3>
             <p>
-              Ships with zero-trail built-in <strong>MVFG 2x&ndash;4x</strong> out of the box plus a <strong>1-click double-SHA-256-verified MFG Unlocker installer</strong> inside <code>Shadder.exe</code> so RTX 20/30 laptops &amp; desktops can run smooth NVIDIA Streamline DLSS Frame Generation (press <code>Backspace</code> in-game) with zero car-driving trails.
+              Pre-bundled with <strong>NVIDIA DLSS (Auto-INT8 2x/3x/4x MFG on RTX 20/30/40/50 with zero popup overlay)</strong>, <strong>Intel XeSS 3.0 SR + XeFG + XeLL</strong>, and <strong>AMD FSR 3.1.6</strong>. Renders at crisp <strong>&ge;720p/800p internal resolution</strong> with Reflex Boost &amp; HDR-safe fp16-clamped RCAS sharpening.
             </p>
             <div class="pill-row">
-              <span class="pill">MVFG 2x&ndash;4x Built-In</span>
-              <span class="pill">1-Click MFG Installer</span>
-              <span class="pill">Streamline 2.14.16</span>
-              <span class="pill">Zero Car Ghosting</span>
+              <span class="pill">DLSS 2x&ndash;4x MFG</span>
+              <span class="pill">Intel XeSS 3.0 + XeFG</span>
+              <span class="pill">AMD FSR 3.1.6</span>
+              <span class="pill">Zero Flashbang Spikes</span>
             </div>
           </article>
 
           <article class="bento-card span-5 reveal">
             <span class="card-badge mint">6 GB / 8 GB VRAM</span>
-            <h3>WDDM Residency &amp; Tight 8/16/32 MiB Slabs</h3>
+            <h3>Disciplined City VRAM &amp; RT Memory Saver</h3>
             <p>
-              Assigns <code>D3D12_RESIDENCY_PRIORITY_HIGH</code> to render targets, depth twins, FG surfaces, alias pool, and card heaps so WDDM never pages frame targets across PCIe, paired with <code>8/16/32 MiB</code> D3D12MA pools and tight spare caps.
+              Proportional category streaming with geometry protection, tightened 6 GB placement caps, <strong>32 MiB D3D12MA texture pools</strong>, and automatic <code>&lt;9 GiB</code> ray-tracing memory minimization keep dense downtown VRAM green and prevent PCIe Shared RAM thrashing.
             </p>
             <div class="pill-row">
-              <span class="pill">residency.rs HIGH</span>
-              <span class="pill">8/16/32 MiB Slabs</span>
-              <span class="pill">SPARES_TIGHT = 2</span>
+              <span class="pill">Smart Stream Scaling</span>
+              <span class="pill">RT Memory Minimizer</span>
+              <span class="pill">D3D12 Agility 1.620.2</span>
             </div>
           </article>
 
           <article class="bento-card span-5 reveal">
-            <span class="card-badge cyan">CLEAN VISUALS</span>
-            <h3>PR #2811, dilih 1.2.4 Shaders &amp; Zero-Halo Sharpening</h3>
+            <span class="card-badge cyan">SHADERS &amp; CPU ENGINE</span>
+            <h3>BMI2 BC7, Longest-First Draws &amp; 95 Replacement Shaders</h3>
             <p>
-              Bundles all 85 updated <code>dilih 1.2.4</code> replacement shaders (water volumetrics, lamp shadows, composite) + <strong>PR #2811</strong> (<code>USER_ZERO</code> fixing NVIDIA black/flickering objects) + post-tonemap <code>LARP_LUMASHARPEN</code> so night edges never halo red, green, or blue.
+              Pairs hardware <strong>BMI2 BC7</strong> texture decoding, <strong>libdeflate 1.27</strong> DirectStorage decompression, longest-first multi-threaded command recording, batched root-UAVs, AVX2 spatial audio DSP, and 95 bundled DXIL replacement shaders for clean lighting, hair, shadows, and GI.
             </p>
             <div class="pill-row">
-              <span class="pill">PR #2811 USER_ZERO</span>
-              <span class="pill">85 Bundled DXIL</span>
-              <span class="pill">SDR LumaSharpen</span>
+              <span class="pill">BMI2 BC7 + libdeflate</span>
+              <span class="pill">95 Bundled DXIL</span>
+              <span class="pill">Longest-First Workers</span>
             </div>
           </article>
 
           <article class="bento-card span-7 reveal">
-            <span class="card-badge gold">STUTTER &amp; AUDIO FIX</span>
-            <h3>Lock-Free Ranges, Zero-Crackle Audio &amp; Full-Res Characters</h3>
+            <span class="card-badge gold">UNLOCKED EXTRAS &amp; MODS</span>
+            <h3>Ultimate Edition Unlocked &amp; Built-In Trainer Mod Menu</h3>
             <p>
-              Ports lock-free <code>OwnedFast</code> seqlock memory checks (<code>regions.rs</code>), boosts XMA/WASAPI buffers (<code>160 ms / 120 ms / 80 ms</code>) with <code>AboveNormal</code> priority to kill audio crackling, and forces <code>texture_detail=full</code> + <code>ped_max_texture_quality=high</code> for crisp faces, hands, and buildings.
+              Automatically unlocks <strong>Ultimate Edition &amp; Vice City Pack</strong> bonus content out of the box and includes the optional in-game <strong>Trainer Mod Menu</strong> (toggleable in 1 click from the launcher) with zero FPS overhead when idle, plus live First-Person View (<code>F7</code>) and live FOV slider.
             </p>
             <div class="pill-row">
-              <span class="pill">Lock-Free regions.rs</span>
-              <span class="pill">160ms XMA / 80ms WASAPI</span>
-              <span class="pill">Ped Texture High</span>
-              <span class="pill">LARP_WATER_CLEAR=1</span>
+              <span class="pill">Ultimate Edition</span>
+              <span class="pill">1-Click Mod Menu</span>
+              <span class="pill">First-Person (F7)</span>
+              <span class="pill">Live FOV Slider</span>
             </div>
           </article>
 
           <article class="bento-card span-6 reveal">
-            <span class="card-badge">VISUALS &amp; AUDIO</span>
-            <h3>Clean Shaders, Zero Green Ringing &amp; Crisp Audio</h3>
+            <span class="card-badge">TRUE GLASSMORPHIC OVERLAYS</span>
+            <h3>Redesigned F9 Telemetry HUD &amp; F10 Settings Suite</h3>
             <p>
-              Pairs DLSS Balanced (Preset M) with bounded CAS ChromaScrub sharpening, enforces a &lt;1 px motion-blur floor &amp; skips broken tiled-shadow overrides (<code>#180</code> blocky outline fix), flushes SSE MXCSR FTZ/DAZ denormals, and adds Opus/PCM + VXO2 audio carry.
+              Hardware alpha-blended <strong>glassmorphic F9 HUD</strong> (Compact &amp; Expanded with live frame-time graph and color-coded VRAM pool breakdown) and <strong>F10 Settings Menu</strong> with blended GTA VI artwork, live key rebinding, and instant header-bar <code>F5 Restart</code> / <code>F6 Exit</code> actions at ~0.01 ms GPU cost.
             </p>
             <div class="pill-row">
-              <span class="pill">DLSS Preset M + CAS</span>
-              <span class="pill">Motion-Blur Floor</span>
-              <span class="pill">#180 Blocky Shadow Fix</span>
-              <span class="pill">VXO2 Audio Carry</span>
+              <span class="pill">Zero Black Corners</span>
+              <span class="pill">Header Restart &amp; Exit</span>
+              <span class="pill">Live Key Rebinding</span>
+              <span class="pill">0% FPS Cost</span>
             </div>
           </article>
 
           <article class="bento-card span-6 reveal">
-            <span class="card-badge cyan">NATIVE PC FEEL</span>
-            <h3>SHADDER WPF Launcher &amp; Reset-Safe F10</h3>
+            <span class="card-badge cyan">NATIVE PC LAUNCHER</span>
+            <h3>SHADDER v10 Modern Launcher &amp; Pipeline Pre-Warmer</h3>
             <p>
-              One-click portable launcher with auto-dGPU routing, frameless borderless fullscreen (<code>F11</code> / <code>Alt+Enter</code>), embedded official taskbar/header icon, Reset-Safe <code>F10</code> menu with live <code>RayTracing</code> toggle, and 400 ms stick-drift protection.
+              Brand-new high-DPI launcher featuring live hardware detection, 5-artwork carousel, 1-click presets, full-screen Neon Sunset <strong>Shader Pipeline Pre-Warm</strong> progress view, Session History tracking, automatic <strong>16:10 &amp; Ultrawide</strong> aspect patching, and 1-click NVIDIA 1 GB Shader Heap setup.
             </p>
             <div class="pill-row">
-              <span class="pill">Borderless F11</span>
-              <span class="pill">Reset-Safe F10</span>
-              <span class="pill">1-Click Upscalers</span>
-              <span class="pill">30s Warm Boot</span>
+              <span class="pill">Live Hardware Telemetry</span>
+              <span class="pill">Pipeline Pre-Warmer</span>
+              <span class="pill">Session History</span>
+              <span class="pill">100% Portable ZIP</span>
             </div>
           </article>
         </div>
@@ -809,7 +809,7 @@
           <span class="sec-kicker">02 // 6 GB &amp; 16 GB Hardware Discipline</span>
           <h2>Built for real laptops,<br />not just 24 GB flagship rigs.</h2>
           <p class="sec-desc">
-            Standard builds assume 12&ndash;24 GB of VRAM and 32 GB of system RAM. SHADDER v9.0 actively trims hidden pools, uses 32 MiB low-VRAM slabs, caps copy/shadow budgets, and keeps your memory graph firmly in the green.
+            Standard builds assume 12&ndash;24 GB of VRAM and 32 GB of system RAM. SHADDER v10.0 scales streaming categories proportionally, minimizes RT acceleration structure memory on &lt;9 GiB GPUs, caps early copy placement, and keeps dense-city VRAM strictly under budget.
           </p>
         </div>
 
@@ -839,7 +839,7 @@
 
           <div class="compare-box shadder reveal">
             <h3>
-              <span>SHADDER v9.0</span>
+              <span>SHADDER v10.0</span>
               <span style="font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--mint);">TUNED &amp; STABLE</span>
             </h3>
             <div class="meter-row">
@@ -870,7 +870,7 @@
           <span class="sec-kicker">03 // Smart Hardware Profiles</span>
           <h2>Dialed in out of the box.</h2>
           <p class="sec-desc">
-            Switch between recommended SHADDER v9.0 presets depending on your GPU VRAM class. Every setting stays authoritative in <code>settings.ini</code> and can be tuned live via <code>F10</code>.
+            Switch between recommended SHADDER v10.0 presets in 1 click depending on your GPU VRAM class. Every setting stays authoritative in <code>settings.ini</code> and can be tuned live via <code>F10</code>.
           </p>
         </div>
 
@@ -887,11 +887,11 @@
             <div class="code-lines" id="profileCode"></div>
             <div class="hotkeys-box">
               <div style="color:var(--pink);font-weight:700;letter-spacing:.08em;margin-bottom:4px;">IN-GAME CONTROLS</div>
-              <div class="hotkey"><span>Toggle Frameless Borderless Fullscreen</span><div><kbd>F11</kbd> / <kbd>Alt+Enter</kbd></div></div>
-              <div class="hotkey"><span>Open Reset-Safe Graphics Settings</span><kbd>F10</kbd></div>
-              <div class="hotkey"><span>Toggle Live VRAM &amp; Frame Graph HUD</span><kbd>F9</kbd></div>
-              <div class="hotkey"><span>Pipeline Mode</span><span style="color:var(--mint)">Used-Only + Async</span></div>
-              <div class="hotkey"><span>DirectStorage Store</span><span style="color:var(--cyan)">Format v2 (8 GiB Ring)</span></div>
+              <div class="hotkey"><span>Toggle Glassmorphic Settings Menu</span><kbd>F10</kbd></div>
+              <div class="hotkey"><span>Cycle Compact / Expanded HUD</span><kbd>F9</kbd></div>
+              <div class="hotkey"><span>Toggle First-Person View</span><kbd>F7</kbd></div>
+              <div class="hotkey"><span>Quick Restart / Exit (in F10)</span><div><kbd>F5</kbd> / <kbd>F6</kbd></div></div>
+              <div class="hotkey"><span>Cycle Vehicle Camera Auto-Center</span><kbd>F8</kbd></div>
             </div>
           </div>
         </div>
@@ -912,23 +912,23 @@
         <div class="steps-grid">
           <div class="step-card reveal">
             <span class="step-num">01</span>
-            <h3>Grab SHADDER v9.0</h3>
-            <p>Download <code>SHADDER-v9.0-Windows.zip</code> from GitHub Releases and extract the entire folder (including <code>engine-v4\shader-replace\</code>) onto an SSD.</p>
+            <h3>Grab SHADDER v10.0</h3>
+            <p>Download <code>SHADDER-v10.0-Windows.zip</code> from GitHub Releases and extract the entire folder onto an SSD. All upscalers, shaders, D3D12 Agility 1.620.2, and artworks are already bundled.</p>
           </div>
           <div class="step-card reveal">
             <span class="step-num">02</span>
-            <h3>Install Official SDKs</h3>
-            <p>Double-click <code>Install-Upscalers.cmd</code> once to pull official SHA-256-verified NVIDIA DLSS, AMD FSR 3.1.6, and NVIDIA Streamline 2.14.16 directly from NVIDIA &amp; AMD.</p>
+            <h3>Point to Game &amp; Pre-Warm</h3>
+            <p>Launch <code>Shadder.exe</code>, select your legal <code>game_scarlett_master.exe</code>, click <strong>Apply NVIDIA 1 GB Shader Heap</strong> (once, NVIDIA GPUs), and run <strong>Pre-Warm &amp; Compile Pipelines</strong> once.</p>
           </div>
           <div class="step-card reveal">
             <span class="step-num">03</span>
-            <h3>1-Click MFG (RTX 20/30)</h3>
-            <p>Optional for RTX 20/30 GPUs: in <code>Shadder.exe</code> &rarr; <strong>Display &amp; DLSS</strong>, click <strong>Install / Update MFG Unlocker</strong> (verifies SHA-256 &amp; enables zero-trail DLSS Frame Gen; press <code>Backspace</code> in-game).</p>
+            <h3>Pick Your Preset &amp; Frame Gen</h3>
+            <p>Choose your hardware preset (6 GB Laptop / 8 GB / 12 GB+). DLSS Quality + 2x/3x/4x MFG (RTX 20/30/40/50), Intel XeSS 3.0 + XeFG, and AMD FSR 3.1.6 are ready out of the box.</p>
           </div>
           <div class="step-card reveal">
             <span class="step-num">04</span>
-            <h3>Launch &amp; Drive</h3>
-            <p>Point <code>Shadder.exe</code> to your legal <code>game_scarlett_master.exe</code>, pick your VRAM preset, and click <strong>PLAY</strong>. Press <code>F11</code> for borderless fullscreen and <code>F10</code> for live tuning.</p>
+            <h3>Launch &amp; Tune Live</h3>
+            <p>Click <strong>PLAY</strong>. Press <code>F9</code> for the glassmorphic performance HUD, <code>F10</code> for live graphics/controls + header <code>F5 Restart / F6 Exit</code>, and <code>F7</code> for First-Person View.</p>
           </div>
         </div>
       </div>
@@ -938,15 +938,15 @@
     <section>
       <div class="container">
         <div class="cta-banner reveal">
-          <span class="sec-kicker" style="color:var(--cyan)">READY TO EXPERIENCE SHADDER v9.0?</span>
+          <span class="sec-kicker" style="color:var(--cyan)">READY TO EXPERIENCE SHADDER v10.0?</span>
           <h2>Download from GitHub Releases.</h2>
           <p>
-            Grab the complete <strong>SHADDER v9.0</strong> portable launcher &amp; runtime (now bundling all 85 updated replacement shaders), read <code>HOW-TO-PLAY.txt</code>, and start driving in minutes.
+            Grab the complete all-in-one <strong>SHADDER v10.0</strong> portable launcher &amp; runtime (bundling DLSS + RTX 20/30 MFG, XeSS 3.0, FSR 3.1.6, 95 shaders, Ultimate Edition unlock, and built-in Trainer Mod Menu) and start driving in minutes.
           </p>
           <div class="cta-actions">
-            <a class="btn btn-primary btn-lg magnetic download-cta" href="https://github.com/shadder6/SHADDER/releases/tag/v9.0" target="_blank" rel="noopener">
+            <a class="btn btn-primary btn-lg magnetic download-cta" href="https://github.com/shadder6/SHADDER/releases/tag/v10.0" target="_blank" rel="noopener">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              <span>Download SHADDER v9.0</span>
+              <span>Download SHADDER v10.0</span>
             </a>
             <a class="btn btn-ghost magnetic" href="https://discord.gg/wyNFTC5TtH" target="_blank" rel="noopener">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
@@ -967,7 +967,7 @@
         <div class="brand">
           <img src="assets/icon.png" alt="SHADDER" />
           <span class="brand-name">SHADDER</span>
-          <span class="brand-tag">v9.0</span>
+          <span class="brand-tag">v10.0</span>
         </div>
         <div class="foot-links">
           <a href="#architecture">Architecture</a>
@@ -979,13 +979,13 @@
         </div>
       </div>
       <p class="legal-note">
-        SHADDER is an open-source runtime &amp; launcher package built on upstream LARP &amp; community PRs. No copyrighted game executables, assets, or proprietary upscaler DLLs are distributed in this repository &mdash; users supply their own legal files and optionally fetch official NVIDIA/AMD SDKs via <code>Install-Upscalers.cmd</code>.
+        SHADDER is a portable PC runtime &amp; launcher package. No copyrighted game executables or game assets are distributed &mdash; players supply their own legal game files.
       </p>
     </div>
   </footer>
 
   <script>
-    const GITHUB_RELEASES_URL = "https://github.com/shadder6/SHADDER/releases/tag/v9.0";
+    const GITHUB_RELEASES_URL = "https://github.com/shadder6/SHADDER/releases/tag/v10.0";
 
     document.querySelectorAll(".download-cta").forEach((el) => {
       el.setAttribute("href", GITHUB_RELEASES_URL);
@@ -1029,35 +1029,34 @@
     // Interactive Hardware Profile Switcher
     const PROFILES = {
       "6gb": [
-        `<span class="c"># SHADDER v9.0 &mdash; 6 GB VRAM Laptop Profile (RTX 3060 / 4050)</span>`,
+        `<span class="c"># SHADDER v10.0 &mdash; 6 GB VRAM Laptop Profile (RTX 3060 / 4050)</span>`,
         `<span class="k">ConsoleProfile</span>      = <span class="v">series-s</span>`,
-        `<span class="k">V4Resolution</span>        = <span class="v">1920x1080</span>`,
-        `<span class="k">V4DlssPreset</span>        = <span class="v">M</span>   <span class="c"># Balanced/Perf Transformer + SDR LumaSharpen</span>`,
-        `<span class="k">V4TextureDetail</span>     = <span class="v">full</span> <span class="c"># Crisp faces, hands &amp; buildings + ped High</span>`,
-        `<span class="k">V4StreamBudgetMb</span>    = <span class="v">2400</span> <span class="c"># 8/16/32 MiB D3D12MA slabs + WDDM HIGH</span>`,
-        `<span class="k">LARP_LUMASHARPEN</span>    = <span class="v">0.45</span> <span class="c"># Post-tonemap SDR sharpen (zero blue/red halos)</span>`,
-        `<span class="k">LARP_AUDIO_BUFFER_MS</span>= <span class="v">160</span>  <span class="c"># + 80 ms WASAPI cushion (zero audio crackle)</span>`,
-        `<span class="k">FrameGeneration</span>     = <span class="v">mvfg 2x (or dlss 2x via 1-Click MFG Unlocker!)</span>`
+        `<span class="k">Resolution</span>          = <span class="v">1920x1200 / 1920x1080</span> <span class="c"># >=720p/800p internal base</span>`,
+        `<span class="k">Upscaler</span>            = <span class="v">dlss (Quality, Auto-INT8)</span>`,
+        `<span class="k">FrameGeneration</span>     = <span class="v">dlss 2x / 3x / 4x MFG (or XeSS 3.0 XeFG)</span>`,
+        `<span class="k">StreamBudgetMb</span>      = <span class="v">1850</span> <span class="c"># Proportional texture trim + 6 GB placement cap</span>`,
+        `<span class="k">TextureDetail</span>       = <span class="v">1 level down</span> <span class="c"># Crisp city detail, green VRAM</span>`,
+        `<span class="k">Extras</span>              = <span class="v">Ultimate Edition + Trainer Mod Menu Ready</span>`
       ],
       "8gb": [
-        `<span class="c"># SHADDER v9.0 &mdash; 8 GB VRAM Profile (RTX 3070 / 4060 / RX 7600)</span>`,
+        `<span class="c"># SHADDER v10.0 &mdash; 8 GB VRAM Profile (RTX 3070 / 4060 / RX 7600)</span>`,
         `<span class="k">ConsoleProfile</span>      = <span class="v">series-s</span>`,
-        `<span class="k">V4Resolution</span>        = <span class="v">1920x1080</span>`,
-        `<span class="k">V4DlssPreset</span>        = <span class="v">M</span>`,
-        `<span class="k">V4StreamBudgetMb</span>    = <span class="v">2600</span>`,
-        `<span class="k">LARP_RESIDENCY_PRIORITY</span> = <span class="v">1</span> <span class="c"># Tiered WDDM residency + lock-free regions</span>`,
-        `<span class="k">LARP_LUMASHARPEN</span>    = <span class="v">0.45</span>`,
-        `<span class="k">FrameGeneration</span>     = <span class="v">mvfg 2x or dlss 2x (MFG Unlocker on RTX 30)</span>`
+        `<span class="k">Resolution</span>          = <span class="v">1920x1080 / 1920x1200</span>`,
+        `<span class="k">Upscaler</span>            = <span class="v">dlss Quality / xess Quality</span>`,
+        `<span class="k">StreamBudgetMb</span>      = <span class="v">3200</span>`,
+        `<span class="k">TextureDetail</span>       = <span class="v">full</span>`,
+        `<span class="k">RtMinimizeMemory</span>    = <span class="v">auto (&lt;9 GiB RT VRAM saver)</span>`,
+        `<span class="k">FrameGeneration</span>     = <span class="v">dlss 2x-4x MFG or xess 2x</span>`
       ],
       "12gb": [
-        `<span class="c"># SHADDER v9.0 &mdash; 12 GB+ High-End Profile (RTX 4070+ / 50 Series)</span>`,
+        `<span class="c"># SHADDER v10.0 &mdash; 12 GB+ High-End Profile (RTX 4070+ / 50 Series)</span>`,
         `<span class="k">ConsoleProfile</span>      = <span class="v">series-x</span>`,
-        `<span class="k">V4Resolution</span>        = <span class="v">2560x1440 / 3840x2160</span>`,
-        `<span class="k">V4DlssPreset</span>        = <span class="v">M</span>`,
-        `<span class="k">V4StreamBudgetMb</span>    = <span class="v">default</span>`,
-        `<span class="k">LARP_HEAP_AHEAD</span>     = <span class="v">1</span>   <span class="c"># Background heap pre-alloc on 10+ GB cards</span>`,
-        `<span class="k">LARP_RESIDENCY_PRIORITY</span> = <span class="v">1</span>`,
-        `<span class="k">FrameGeneration</span>     = <span class="v">dlss 2x/4x (Streamline) or mvfg 2x</span>`
+        `<span class="k">Resolution</span>          = <span class="v">2560x1440 / 3840x2160</span>`,
+        `<span class="k">Upscaler</span>            = <span class="v">dlss Quality / Native DLAA</span>`,
+        `<span class="k">StreamBudgetMb</span>      = <span class="v">default</span>`,
+        `<span class="k">TextureDetail</span>       = <span class="v">full</span>`,
+        `<span class="k">Sharpening</span>          = <span class="v">AMD RCAS (0.30, HDR-safe)</span>`,
+        `<span class="k">FrameGeneration</span>     = <span class="v">dlss 2x / 3x / 4x MFG (Streamline)</span>`
       ]
     };
     const profileCode = document.getElementById("profileCode");
