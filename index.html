@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SHADDER v10.0 &mdash; Next-Gen GTA VI PC Runtime &amp; Launcher</title>
-  <meta name="description" content="SHADDER v10.0 &mdash; Native >=720p/800p internal rendering, DLSS + XeSS 3.0 + FSR 3.1.6 with 2x/3x/4x Multi-Frame Generation on RTX 20/30/40/50, Ultimate Edition unlocked, built-in Trainer Mod Menu, glassmorphic F9/F10 overlays, and 6 GB VRAM optimization." />
+  <title>SHADDER v11.0 &mdash; Next-Gen GTA VI PC Runtime &amp; Launcher</title>
+  <meta name="description" content="SHADDER v11.0 &mdash; ~570 MB lower 6 GB VRAM via BLAS compaction &amp; reusable copy slabs, 118 native DXIL shaders, DLSS + XeSS 2.0.2 + FSR 3.1.6 with 2x/3x/4x MFG, PS5 Pro Fidelity Preset, DualSense triggers, Ultimate Edition unlocked, WorldSmith Mod Menu, and glassmorphic F9/F10 overlays." />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -578,7 +578,7 @@
     <a class="brand" href="#top">
       <img src="assets/icon.png" alt="SHADDER Logo" />
       <span class="brand-name">SHADDER</span>
-      <span class="brand-tag">v10.0</span>
+      <span class="brand-tag">v11.0</span>
     </a>
     <div class="nav-links">
       <a href="#architecture">Architecture</a>
@@ -592,9 +592,9 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
         <span>Support</span>
       </a>
-      <a class="btn btn-primary download-cta" href="https://github.com/shadder6/SHADDER/releases/tag/v10.0" target="_blank" rel="noopener">
+      <a class="btn btn-primary download-cta" href="https://github.com/shadder6/SHADDER/releases/tag/v11.0" target="_blank" rel="noopener">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        <span>Download v10.0</span>
+        <span>Download v11.0</span>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
@@ -621,14 +621,14 @@
           <div class="hero-copy">
             <div class="eyebrow hero-anim">
               <span class="pulse-dot"></span>
-              <span>SHADDER &bull; Release v10.0</span>
+              <span>SHADDER &bull; Release v11.0</span>
             </div>
             <h1 class="hero-anim">
               NEXT-GEN PC PLAY.<br />
               <span class="grad-text">BUILT FOR 6GB+.</span>
             </h1>
             <p class="hero-sub hero-anim">
-              <strong>SHADDER v10.0</strong> delivers a completely rebuilt high-efficiency PC runtime &amp; modern glassmorphic launcher: crisp <strong>&ge;720p/800p internal rendering</strong> (no blurry 540p), built-in <strong>DLSS, Intel XeSS 3.0 &amp; AMD FSR 3.1.6</strong> with <strong>2x/3x/4x Multi-Frame Generation</strong> on RTX 20/30/40/50, <strong>Ultimate Edition + Mod Menu unlocked</strong>, native <strong>16:10 &amp; Ultrawide</strong> support, and disciplined <strong>6 GB VRAM streaming</strong>.
+              <strong>SHADDER v11.0</strong> cuts engine VRAM by <strong>~570 MB</strong> with native NVIDIA BLAS compaction, reusable 4 MiB copy slabs, SLRU/2Q texture cache protection, and post-spike WDDM heap re-promotion &mdash; paired with <strong>118 native replacement shaders</strong>, <strong>DLSS + Intel XeSS + AMD FSR</strong> with <strong>2x/3x/4x MFG</strong>, <strong>PS5 Pro Fidelity Preset</strong>, <strong>DualSense haptics</strong>, and <strong>Ultimate Edition + WorldSmith Mod Menu</strong> unlocked out of the box.
             </p>
             <div class="hero-actions hero-anim">
               <a class="btn btn-primary btn-lg magnetic download-cta" href="https://github.com/shadder6/SHADDER/releases" target="_blank" rel="noopener">
@@ -665,8 +665,8 @@
 
           <div class="telemetry-card hero-anim" id="heroCard">
             <div class="hud-top">
-              <span class="hud-brand">SHADDER v10.0 // LIVE TELEMETRY</span>
-              <span class="hud-keys">F9 HUD &middot; F10 MENU &middot; F7 1ST-PERSON</span>
+              <span class="hud-brand">SHADDER v11.0 // LIVE TELEMETRY</span>
+              <span class="hud-keys">F9 HUD &middot; F10 MENU &middot; F8 MODS &middot; F7 1ST-PERSON</span>
             </div>
             <div class="hud-fps-row">
               <div class="hud-fps">
@@ -678,7 +678,7 @@
             <div class="frametime-graph" id="ftGraph" aria-hidden="true"></div>
             <div class="hud-vram-label">
               <span>VRAM BUDGET (6 GB CLASS)</span>
-              <strong>4.5 / 4.8 GB GREEN</strong>
+              <strong>4.3 / 4.8 GB GREEN</strong>
             </div>
             <div class="vram-bar">
               <div class="vram-seg" style="width:24%;background:#f59e0b"></div>
@@ -688,12 +688,12 @@
               <div class="vram-seg" style="width:9%;background:#ff3b8d"></div>
             </div>
             <ul class="hud-list">
-              <li><span class="k">Upscaler &amp; Sharpen</span><span class="v cyan">DLSS Quality (E) + HDR-Safe RCAS</span></li>
-              <li><span class="k">Frame Generation</span><span class="v mint">DLSS 2x-4x MFG &bull; XeSS 3.0 &bull; FSR</span></li>
-              <li><span class="k">Shaders &amp; RT</span><span class="v">95 Bundled DXIL + RT Memory Saver</span></li>
-              <li><span class="k">In-Game Overlays</span><span class="v mint">Alpha-Blended Glass F9 &amp; F10</span></li>
-              <li><span class="k">Extras Unlocked</span><span class="v pink">Ultimate Edition + Trainer Menu</span></li>
-              <li><span class="k">Display &amp; Aspect</span><span class="v">16:10 / 16:9 / 21:9 Native Fullscreen</span></li>
+              <li><span class="k">Upscaler &amp; Sharpen</span><span class="v cyan">DLSS Auto-INT8 (E / K) + HDR-Safe RCAS</span></li>
+              <li><span class="k">Frame Generation</span><span class="v mint">DLSS 2x-4x MFG &bull; XeSS 2x &bull; FSR 2x</span></li>
+              <li><span class="k">Shaders &amp; RT</span><span class="v">118 Native DXIL + BLAS Compaction</span></li>
+              <li><span class="k">6 GB VRAM Guard</span><span class="v mint">SLRU/2Q Mips + WDDM Re-Promotion</span></li>
+              <li><span class="k">Extras Unlocked</span><span class="v pink">Ultimate Edition + WorldSmith + PS5 Pro</span></li>
+              <li><span class="k">Display &amp; Controls</span><span class="v">16:10 / 21:9 &bull; Full KBM + DualSense</span></li>
             </ul>
           </div>
         </div>
@@ -751,28 +751,29 @@
           </article>
 
           <article class="bento-card span-5 reveal">
-            <span class="card-badge mint">6 GB / 8 GB VRAM</span>
-            <h3>Disciplined City VRAM &amp; RT Memory Saver</h3>
+            <span class="card-badge mint">6 GB / 8 GB VRAM &bull; -570 MB</span>
+            <h3>BLAS Compaction, Reusable Slabs &amp; WDDM Recovery</h3>
             <p>
-              Proportional category streaming with geometry protection, tightened 6 GB placement caps, <strong>32 MiB D3D12MA texture pools</strong>, and automatic <code>&lt;9 GiB</code> ray-tracing memory minimization keep dense downtown VRAM green and prevent PCIe Shared RAM thrashing.
+              Re-enabled 4 MiB producer-segregated reusable copy slabs (<strong>~430 MB saved</strong>), native NVIDIA prebuilt BLAS compaction + 4 MiB RT slabs (<strong>~140 MB saved</strong>), SLRU/2Q protected kept-mip caching, superseded coarser-mip eviction, and post-spike WDDM heap re-promotion keep 6 GB GPUs smoothly under budget.
             </p>
             <div class="pill-row">
-              <span class="pill">Smart Stream Scaling</span>
-              <span class="pill">RT Memory Minimizer</span>
-              <span class="pill">D3D12 Agility 1.620.2</span>
+              <span class="pill">4 MiB Copy Slabs</span>
+              <span class="pill">RT BLAS Compaction</span>
+              <span class="pill">SLRU/2Q Mips</span>
+              <span class="pill">WDDM Re-Promotion</span>
             </div>
           </article>
 
           <article class="bento-card span-5 reveal">
             <span class="card-badge cyan">SHADERS &amp; CPU ENGINE</span>
-            <h3>BMI2 BC7, Longest-First Draws &amp; 95 Replacement Shaders</h3>
+            <h3>DXIL Optimizer Suite, 118 Native Shaders &amp; Auto-DXCache</h3>
             <p>
-              Pairs hardware <strong>BMI2 BC7</strong> texture decoding, <strong>libdeflate 1.27</strong> DirectStorage decompression, longest-first multi-threaded command recording, batched root-UAVs, AVX2 spatial audio DSP, and 95 bundled DXIL replacement shaders for clean lighting, hair, shadows, and GI.
+              Pairs custom DXIL compiler passes (<code>finite_legacy_mul</code>, loop hoisting, <code>load_vec</code>, <code>mesh_fold_v2</code>) with <strong>118 active native replacement shaders</strong> (including 23 hand-written SM 6.6 Wave32 shaders), automatic one-time cold-DXCache drawn-PSO warmup, BMI2 BC7 + libdeflate, and Intel <code>monitorx</code>/<code>mwaitx</code> &amp; <code>CLZERO</code> native patches.
             </p>
             <div class="pill-row">
-              <span class="pill">BMI2 BC7 + libdeflate</span>
-              <span class="pill">95 Bundled DXIL</span>
-              <span class="pill">Longest-First Workers</span>
+              <span class="pill">118 Bundled DXIL</span>
+              <span class="pill">DXIL Optimizer Passes</span>
+              <span class="pill">Cold-DXCache Warmer</span>
             </div>
           </article>
 
@@ -806,13 +807,13 @@
 
           <article class="bento-card span-6 reveal">
             <span class="card-badge cyan">NATIVE PC LAUNCHER</span>
-            <h3>SHADDER v10 Modern Launcher &amp; Pipeline Pre-Warmer</h3>
+            <h3>SHADDER v11 Modern Launcher &amp; PS5 Pro Preset</h3>
             <p>
-              Brand-new high-DPI launcher featuring live hardware detection, 5-artwork carousel, 1-click presets, full-screen Neon Sunset <strong>Shader Pipeline Pre-Warm</strong> progress view, Session History tracking, automatic <strong>16:10 &amp; Ultrawide</strong> aspect patching, and 1-click NVIDIA 1 GB Shader Heap setup.
+              Refreshed high-DPI v11 launcher featuring live hardware detection, 5-artwork carousel, redesigned Presets page with the <strong>PS5 Pro Fidelity Preset (Feroz Updated)</strong>, sleek Compiling Pipelines overlay banner, Session History tracking, automatic <strong>16:10 &amp; Ultrawide</strong> aspect patching, and 1-click NVIDIA 1 GB Shader Heap setup.
             </p>
             <div class="pill-row">
-              <span class="pill">Live Hardware Telemetry</span>
-              <span class="pill">Pipeline Pre-Warmer</span>
+              <span class="pill">PS5 Pro Fidelity Preset</span>
+              <span class="pill">DualSense Triggers &amp; Haptics</span>
               <span class="pill">Session History</span>
               <span class="pill">100% Portable ZIP</span>
             </div>
@@ -828,7 +829,7 @@
           <span class="sec-kicker">02 // 6 GB &amp; 16 GB Hardware Discipline</span>
           <h2>Built for real laptops,<br />not just 24 GB flagship rigs.</h2>
           <p class="sec-desc">
-            Standard builds assume 12&ndash;24 GB of VRAM and 32 GB of system RAM. SHADDER v10.0 scales streaming categories proportionally, minimizes RT acceleration structure memory on &lt;9 GiB GPUs, caps early copy placement, and keeps dense-city VRAM strictly under budget.
+            Standard builds assume 12&ndash;24 GB of VRAM and 32 GB of system RAM. SHADDER v11.0 compacts prebuilt RT BLAS, reuses 4 MiB copy slabs, protects working-set textures via SLRU/2Q, re-promotes demoted WDDM heaps after city spikes, and keeps 6 GB VRAM comfortably in the green (4.3&ndash;4.8 GB).
           </p>
         </div>
 
@@ -858,24 +859,24 @@
 
           <div class="compare-box shadder reveal">
             <h3>
-              <span>SHADDER v10.0</span>
+              <span>SHADDER v11.0</span>
               <span style="font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--mint);">TUNED &amp; STABLE</span>
             </h3>
             <div class="meter-row">
-              <div class="meter-meta"><span>Texture / Heap Slab Granularity</span><span style="color:var(--mint)">16 / 32 / 8 MiB</span></div>
-              <div class="meter-track"><div class="meter-fill fill-good" data-w="28%"></div></div>
+              <div class="meter-meta"><span>Copy Slabs + RT Acceleration Structures</span><span style="color:var(--mint)">~570 MB Lower VRAM</span></div>
+              <div class="meter-track"><div class="meter-fill fill-good" data-w="26%"></div></div>
             </div>
             <div class="meter-row">
-              <div class="meter-meta"><span>Title Memory Copies + Twins Cap</span><span style="color:var(--mint)">256 MiB Bounded</span></div>
+              <div class="meter-meta"><span>6 GB Laptop Steady VRAM Usage</span><span style="color:var(--mint)">4.3 &ndash; 4.8 GB Green</span></div>
               <div class="meter-track"><div class="meter-fill fill-good" data-w="30%"></div></div>
             </div>
             <div class="meter-row">
-              <div class="meter-meta"><span>Compiler RAM Spike (16 GB Cap)</span><span style="color:var(--mint)">~2.0 GB (4 Workers)</span></div>
-              <div class="meter-track"><div class="meter-fill fill-good" data-w="34%"></div></div>
+              <div class="meter-meta"><span>In-World Pipeline Stalls (42-Min Run)</span><span style="color:var(--mint)">1 Stall (Auto-DXCache)</span></div>
+              <div class="meter-track"><div class="meter-fill fill-good" data-w="10%"></div></div>
             </div>
             <div class="meter-row">
-              <div class="meter-meta"><span>70-Min Descriptor Table Growth</span><span style="color:var(--mint)">Normalized &amp; Capped</span></div>
-              <div class="meter-track"><div class="meter-fill fill-good" data-w="14%"></div></div>
+              <div class="meter-meta"><span>16 GB RAM Streaming Working Set</span><span style="color:var(--mint)">48 MB Zlib Cap &bull; 0 Refusals</span></div>
+              <div class="meter-track"><div class="meter-fill fill-good" data-w="16%"></div></div>
             </div>
           </div>
         </div>
@@ -889,7 +890,7 @@
           <span class="sec-kicker">03 // Smart Hardware Profiles</span>
           <h2>Dialed in out of the box.</h2>
           <p class="sec-desc">
-            Switch between recommended SHADDER v10.0 presets in 1 click depending on your GPU VRAM class. Every setting stays authoritative in <code>settings.ini</code> and can be tuned live via <code>F10</code>.
+            Switch between recommended SHADDER v11.0 presets in 1 click depending on your GPU VRAM class &mdash; including the new <strong>PS5 Pro Fidelity Preset (Feroz Updated)</strong>. Every setting stays authoritative in <code>settings.ini</code> and can be tuned live via <code>F10</code>.
           </p>
         </div>
 
@@ -910,7 +911,7 @@
               <div class="hotkey"><span>Cycle Compact / Expanded HUD</span><kbd>F9</kbd></div>
               <div class="hotkey"><span>Toggle First-Person View</span><kbd>F7</kbd></div>
               <div class="hotkey"><span>Quick Restart / Exit (in F10)</span><div><kbd>F5</kbd> / <kbd>F6</kbd></div></div>
-              <div class="hotkey"><span>Cycle Vehicle Camera Auto-Center</span><kbd>F8</kbd></div>
+              <div class="hotkey"><span>Open WorldSmith Mod Menu</span><kbd>F8</kbd></div>
             </div>
           </div>
         </div>
@@ -931,8 +932,8 @@
         <div class="steps-grid">
           <div class="step-card reveal">
             <span class="step-num">01</span>
-            <h3>Grab SHADDER v10.0</h3>
-            <p>Download <code>SHADDER-v10.0-Windows.zip</code> from GitHub Releases and extract the entire folder onto an SSD. All upscalers, shaders, D3D12 Agility 1.620.2, and artworks are already bundled.</p>
+            <h3>Grab SHADDER v11.0</h3>
+            <p>Download <code>SHADDER-v11.0-Windows.zip</code> from GitHub Releases and extract the entire folder onto an SSD. All upscalers, 118 native shaders, D3D12 Agility 1.620.2, WorldSmith Mod Menu, and artworks are already bundled.</p>
           </div>
           <div class="step-card reveal">
             <span class="step-num">02</span>
@@ -942,7 +943,7 @@
           <div class="step-card reveal">
             <span class="step-num">03</span>
             <h3>Pick Your Preset &amp; Frame Gen</h3>
-            <p>Choose your hardware preset (6 GB Laptop / 8 GB / 12 GB+). DLSS Quality + 2x/3x/4x MFG (RTX 20/30/40/50), Intel XeSS 3.0 + XeFG, and AMD FSR 3.1.6 are ready out of the box.</p>
+            <p>Choose your hardware preset (6 GB Laptop / 8–12 GB / 16+ GB Ultra / PS5 Pro Fidelity). DLSS Balanced/Quality (Preset E or Transformer K) + 2x/3x/4x MFG, Intel XeSS + XeFG, and AMD FSR 3.1.6 are ready out of the box.</p>
           </div>
           <div class="step-card reveal">
             <span class="step-num">04</span>
@@ -957,15 +958,15 @@
     <section>
       <div class="container">
         <div class="cta-banner reveal">
-          <span class="sec-kicker" style="color:var(--cyan)">READY TO EXPERIENCE SHADDER v10.0?</span>
+          <span class="sec-kicker" style="color:var(--cyan)">READY TO EXPERIENCE SHADDER v11.0?</span>
           <h2>Download from GitHub Releases.</h2>
           <p>
-            Grab the complete all-in-one <strong>SHADDER v10.0</strong> portable launcher &amp; runtime (bundling DLSS + RTX 20/30 MFG, XeSS 3.0, FSR 3.1.6, 95 shaders, Ultimate Edition unlock, and built-in Trainer Mod Menu) and start driving in minutes.
+            Grab the complete all-in-one <strong>SHADDER v11.0</strong> portable launcher &amp; runtime (bundling ~570 MB VRAM savings, 118 native shaders, DLSS + RTX 20/30 MFG, XeSS + XeFG, FSR 3.1.6, PS5 Pro Fidelity Preset, DualSense triggers, Ultimate Edition unlock, and WorldSmith Mod Menu) and start driving in minutes.
           </p>
           <div class="cta-actions">
-            <a class="btn btn-primary btn-lg magnetic download-cta" href="https://github.com/shadder6/SHADDER/releases/tag/v10.0" target="_blank" rel="noopener">
+            <a class="btn btn-primary btn-lg magnetic download-cta" href="https://github.com/shadder6/SHADDER/releases/tag/v11.0" target="_blank" rel="noopener">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              <span>Download SHADDER v10.0</span>
+              <span>Download SHADDER v11.0</span>
             </a>
             <a class="btn btn-ghost magnetic" href="https://discord.gg/wyNFTC5TtH" target="_blank" rel="noopener">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
@@ -1005,7 +1006,7 @@
   </footer>
 
   <script>
-    const GITHUB_RELEASES_URL = "https://github.com/shadder6/SHADDER/releases/tag/v10.0";
+    const GITHUB_RELEASES_URL = "https://github.com/shadder6/SHADDER/releases/tag/v11.0";
 
     document.querySelectorAll(".download-cta").forEach((el) => {
       el.setAttribute("href", GITHUB_RELEASES_URL);
@@ -1049,32 +1050,32 @@
     // Interactive Hardware Profile Switcher
     const PROFILES = {
       "6gb": [
-        `<span class="c"># SHADDER v10.0 &mdash; 6 GB VRAM Laptop Profile (RTX 3060 / 4050)</span>`,
+        `<span class="c"># SHADDER v11.0 &mdash; 6 GB VRAM Laptop Profile (RTX 3060 / 4050)</span>`,
         `<span class="k">ConsoleProfile</span>      = <span class="v">series-s</span>`,
-        `<span class="k">Resolution</span>          = <span class="v">1920x1200 / 1920x1080</span> <span class="c"># >=720p/800p internal base</span>`,
-        `<span class="k">Upscaler</span>            = <span class="v">dlss (Quality, Auto-INT8)</span>`,
-        `<span class="k">FrameGeneration</span>     = <span class="v">dlss 2x / 3x / 4x MFG (or XeSS 3.0 XeFG)</span>`,
-        `<span class="k">StreamBudgetMb</span>      = <span class="v">1850</span> <span class="c"># Proportional texture trim + 6 GB placement cap</span>`,
-        `<span class="k">TextureDetail</span>       = <span class="v">1 level down</span> <span class="c"># Crisp city detail, green VRAM</span>`,
-        `<span class="k">Extras</span>              = <span class="v">Ultimate Edition + Trainer Mod Menu Ready</span>`
+        `<span class="k">Resolution</span>          = <span class="v">1920x1200 / 1920x1080</span> <span class="c"># 24-30 native / 48-60 FG</span>`,
+        `<span class="k">Upscaler</span>            = <span class="v">dlss (Balanced, Auto-INT8)</span>`,
+        `<span class="k">FrameGeneration</span>     = <span class="v">dlss 2x / 3x / 4x MFG (or XeSS 2x XeFG)</span>`,
+        `<span class="k">StreamBudgetMb</span>      = <span class="v">1850</span> <span class="c"># + BLAS compaction + 4 MiB reusable copy slabs</span>`,
+        `<span class="k">TextureDetail</span>       = <span class="v">1 level down</span> <span class="c"># High ped/face detail, 4.3-4.8 GB green VRAM</span>`,
+        `<span class="k">Extras</span>              = <span class="v">Ultimate Edition + WorldSmith Mod Menu (F8)</span>`
       ],
       "8gb": [
-        `<span class="c"># SHADDER v10.0 &mdash; 8 GB VRAM Profile (RTX 3070 / 4060 / RX 7600)</span>`,
-        `<span class="k">ConsoleProfile</span>      = <span class="v">series-s</span>`,
+        `<span class="c"># SHADDER v11.0 &mdash; 8 GB VRAM Profile (RTX 3070 / 4060 / RX 7600)</span>`,
+        `<span class="k">ConsoleProfile</span>      = <span class="v">series-x</span>`,
         `<span class="k">Resolution</span>          = <span class="v">1920x1080 / 1920x1200</span>`,
         `<span class="k">Upscaler</span>            = <span class="v">dlss Quality / xess Quality</span>`,
         `<span class="k">StreamBudgetMb</span>      = <span class="v">3200</span>`,
         `<span class="k">TextureDetail</span>       = <span class="v">full</span>`,
-        `<span class="k">RtMinimizeMemory</span>    = <span class="v">auto (&lt;9 GiB RT VRAM saver)</span>`,
+        `<span class="k">RtMinimizeMemory</span>    = <span class="v">on + BLAS compaction</span>`,
         `<span class="k">FrameGeneration</span>     = <span class="v">dlss 2x-4x MFG or xess 2x</span>`
       ],
       "12gb": [
-        `<span class="c"># SHADDER v10.0 &mdash; 12 GB+ High-End Profile (RTX 4070+ / 50 Series)</span>`,
-        `<span class="k">ConsoleProfile</span>      = <span class="v">series-x</span>`,
+        `<span class="c"># SHADDER v11.0 &mdash; 12 GB+ / PS5 Pro Fidelity Profile (RTX 4070+ / 50 Series)</span>`,
+        `<span class="k">ConsoleProfile</span>      = <span class="v">series-x (or PS5 Pro Fidelity Preset)</span>`,
         `<span class="k">Resolution</span>          = <span class="v">2560x1440 / 3840x2160</span>`,
-        `<span class="k">Upscaler</span>            = <span class="v">dlss Quality / Native DLAA</span>`,
+        `<span class="k">Upscaler</span>            = <span class="v">dlss Quality (Preset K) + Ray Reconstruction</span>`,
         `<span class="k">StreamBudgetMb</span>      = <span class="v">default</span>`,
-        `<span class="k">TextureDetail</span>       = <span class="v">full</span>`,
+        `<span class="k">TextureDetail</span>       = <span class="v">full (High/Ultra Peds, Hair &amp; Vehicles)</span>`,
         `<span class="k">Sharpening</span>          = <span class="v">AMD RCAS (0.30, HDR-safe)</span>`,
         `<span class="k">FrameGeneration</span>     = <span class="v">dlss 2x / 3x / 4x MFG (Streamline)</span>`
       ]
