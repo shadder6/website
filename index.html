@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SHADDER v11.5 &mdash; Next-Gen GTA VI PC Runtime &amp; Launcher</title>
-  <meta name="description" content="SHADDER v11.5 &mdash; Drop-in update with zero pipeline rebuild! Built-in SHADDER Self Radio (play your own local MP3/WAV/FLAC songs in-game!), 7 crash &amp; hang guards, 5 guest CPU micro-optimizations, full KBM control fixes, dual Mod Menus (WorldSmith F8 + Kerosene/ViceHook .asi F4), ~570 MB lower 6 GB VRAM, 118 native DXIL shaders, DLSS + XeSS + FSR 2x/3x/4x MFG, and PS5 Pro Fidelity Preset." />
+  <title>SHADDER v12.0 &mdash; Next-Gen GTA VI PC Runtime &amp; Launcher</title>
+  <meta name="description" content="SHADDER v12.0 &mdash; Major performance, visual &amp; UI overhaul! 150 native DXIL shaders (+25–35% native FPS), night road &amp; tire shadow grain fixed, brand-new AAAA Launcher with live Controls key rebinding, razor-sharp F9 HUD &amp; F10 menu, 6 GB VRAM sweet spot (2944 MiB pool), optional isolated DLSS 5 (RTX 40/50), Legacy GTX 16xx/10xx modes, SHADDER Self Radio, and zero full cache rebuild from v11.0/v11.5." />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,12 +32,16 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+    html {
+      scroll-behavior: smooth; background: var(--bg); color: var(--text);
+      overflow-x: hidden; max-width: 100%;
+    }
     body {
       font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
       overflow-x: hidden;
+      max-width: 100%;
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
@@ -78,10 +82,11 @@
     nav {
       position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
       width: min(calc(100% - 32px), var(--maxw));
+      max-width: calc(100vw - 24px);
       z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 12px 18px 12px 22px;
-      background: rgba(10, 8, 18, 0.72);
+      background: rgba(10, 8, 18, 0.78);
       backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 999px;
@@ -89,23 +94,25 @@
     }
     .brand {
       display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--text);
+      min-width: 0; flex-shrink: 1;
     }
     .brand img {
-      width: 30px; height: 30px; border-radius: 8px;
+      width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
       box-shadow: 0 0 18px rgba(255, 59, 141, 0.45);
     }
     .brand-name {
       font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.05rem; letter-spacing: 0.14em;
+      white-space: nowrap;
     }
     .brand-tag {
       font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 600;
       color: var(--cyan); background: rgba(0, 229, 255, 0.1);
       border: 1px solid rgba(0, 229, 255, 0.25); padding: 2px 9px; border-radius: 999px;
-      white-space: nowrap;
+      white-space: nowrap; flex-shrink: 0;
     }
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
     .menu-toggle {
-      display: none; align-items: center; justify-content: center;
+      display: none; align-items: center; justify-content: center; flex-shrink: 0;
       width: 38px; height: 38px; border-radius: 999px;
       background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14);
       color: var(--text); cursor: pointer; transition: background 0.2s, border-color 0.2s;
@@ -176,9 +183,10 @@
     }
 
     /* Container & Sections */
-    main { position: relative; z-index: 2; }
+    main { position: relative; z-index: 2; overflow-x: hidden; width: 100%; }
     .container { width: min(calc(100% - 40px), var(--maxw)); margin: 0 auto; }
     section { padding: 110px 0; position: relative; }
+    .hero-grid > *, .compare-grid > *, .term-body > *, .bento > *, .steps-grid > * { min-width: 0; }
 
     /* Hero */
     .hero {
@@ -511,8 +519,8 @@
     }
 
     @media (max-width: 980px) {
-      .hero-grid, .compare-grid, .term-body { grid-template-columns: 1fr; }
-      .span-7, .span-5, .span-6, .span-4 { grid-column: span 12; }
+      .hero-grid, .compare-grid, .term-body, .bento { grid-template-columns: 1fr; }
+      .span-7, .span-5, .span-6, .span-4 { grid-column: auto; }
       .nav-links { display: none; }
       .menu-toggle { display: inline-flex; }
       section { padding: 76px 0; }
@@ -520,49 +528,73 @@
       .cta-banner { padding: 48px 24px; }
     }
 
+    @media (max-width: 720px) {
+      nav .btn-support { display: none; }
+    }
+
     @media (max-width: 640px) {
-      .container { width: calc(100% - 28px); }
+      .container { width: calc(100% - 28px); max-width: 100%; }
       nav {
-        top: 12px; width: calc(100% - 24px);
-        padding: 9px 10px 9px 14px;
+        top: 10px; left: 12px; right: 12px; width: auto; max-width: none;
+        transform: none;
+        padding: 8px 10px 8px 12px;
+        gap: 8px;
+        overflow: hidden;
       }
-      .brand { gap: 8px; }
-      .brand img { width: 26px; height: 26px; }
-      .brand-name { font-size: 0.92rem; letter-spacing: 0.11em; }
-      .brand-tag { font-size: 0.64rem; padding: 2px 7px; }
-      nav .btn-primary { padding: 9px 14px; font-size: 0.78rem; gap: 6px; }
-      nav .btn-primary svg { width: 15px; height: 15px; }
-      nav .btn-support { padding: 9px 11px; font-size: 0.78rem; }
-      nav .btn-support span { display: none; }
-      .eyebrow { font-size: 0.68rem; padding: 6px 12px; margin-bottom: 18px; }
-      .hero-sub { font-size: 0.96rem; margin-bottom: 26px; }
+      .mobile-drawer {
+        top: 66px; left: 12px; right: 12px;
+      }
+      .brand { gap: 7px; }
+      .brand img { width: 25px; height: 25px; border-radius: 7px; }
+      .brand-name { font-size: 0.88rem; letter-spacing: 0.09em; }
+      .brand-tag { font-size: 0.62rem; padding: 2px 6px; }
+      .nav-actions { gap: 6px; }
+      nav .btn-primary { padding: 8px 12px; font-size: 0.76rem; gap: 5px; }
+      nav .btn-primary svg { width: 14px; height: 14px; flex-shrink: 0; }
+      nav .dl-ver { display: none; }
+      .menu-toggle { width: 34px; height: 34px; }
+      .menu-toggle svg { width: 16px; height: 16px; }
+      .hero { padding: 96px 0 56px; }
+      .hero-copy { max-width: 100%; }
+      .eyebrow { font-size: 0.68rem; padding: 6px 12px; margin-bottom: 16px; max-width: 100%; }
+      h1 { font-size: clamp(1.85rem, 8.2vw, 2.55rem); line-height: 0.98; margin-bottom: 18px; }
+      .hero-sub { font-size: 0.94rem; margin-bottom: 24px; max-width: 100%; overflow-wrap: break-word; }
       .hero-actions {
-        display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 28px;
+        display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 26px;
       }
-      .hero-actions .btn-primary { grid-column: 1 / -1; width: 100%; padding: 14px 20px; font-size: 0.94rem; }
-      .hero-actions .btn-ghost { width: 100%; padding: 12px 12px; font-size: 0.84rem; gap: 7px; }
+      .hero-actions .btn-primary { grid-column: 1 / -1; width: 100%; padding: 14px 18px; font-size: 0.94rem; }
+      .hero-actions .btn-ghost { width: 100%; padding: 12px 10px; font-size: 0.82rem; gap: 6px; }
       .hero-meta {
         display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 16px 14px; padding-top: 20px;
       }
-      .meta-item strong { font-size: 1.12rem; }
-      .telemetry-card { padding: 20px 16px; border-radius: 22px; }
-      .hud-top { flex-wrap: wrap; gap: 6px; font-size: 0.7rem; }
-      .hud-fps { font-size: 2rem; }
+      .meta-item strong { font-size: 1.08rem; }
+      .telemetry-card { padding: 18px 15px; border-radius: 20px; max-width: 100%; }
+      .hud-top { flex-wrap: wrap; gap: 6px; font-size: 0.68rem; }
+      .hud-fps { font-size: 1.9rem; flex-wrap: wrap; }
+      .hud-fps small { font-size: 0.78rem; }
       .hud-list li { flex-wrap: wrap; gap: 4px 10px; font-size: 0.72rem; }
-      .bento-card, .compare-box, .step-card { padding: 22px 18px; }
+      .hud-list .v { max-width: 100%; overflow-wrap: anywhere; }
+      .bento-card, .compare-box, .step-card { padding: 20px 16px; max-width: 100%; }
+      .compare-box h3 { flex-wrap: wrap; gap: 8px; font-size: 1.2rem; }
+      .meter-meta { flex-wrap: wrap; gap: 4px 8px; font-size: 0.73rem; }
       .steps-grid { grid-template-columns: 1fr; }
-      .term-head { padding: 14px 16px; }
-      .term-body { padding: 18px 16px; gap: 20px; font-size: 0.74rem; }
-      .code-lines { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+      .terminal { max-width: 100%; }
+      .term-head { padding: 14px 14px; }
+      .tabs { gap: 6px; }
+      .tab-btn { font-size: 0.7rem; padding: 6px 10px; }
+      .term-body { padding: 16px 14px; gap: 18px; font-size: 0.73rem; }
+      .code-lines { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
       .hotkey { flex-wrap: wrap; gap: 6px; font-size: 0.76rem; }
+      .cta-banner { padding: 38px 20px; border-radius: 24px; }
       .cta-actions { flex-direction: column; }
       .cta-actions .btn { width: 100%; }
       .foot-links { flex-wrap: wrap; gap: 12px 18px; }
     }
 
-    @media (max-width: 400px) {
+    @media (max-width: 380px) {
       .brand-tag { display: none; }
+      .brand-name { font-size: 0.84rem; letter-spacing: 0.07em; }
     }
   </style>
 </head>
@@ -578,7 +610,7 @@
     <a class="brand" href="#top">
       <img src="assets/icon.png" alt="SHADDER Logo" />
       <span class="brand-name">SHADDER</span>
-      <span class="brand-tag">v11.5</span>
+      <span class="brand-tag">v12.0</span>
     </a>
     <div class="nav-links">
       <a href="#architecture">Architecture</a>
@@ -592,9 +624,9 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
         <span>Support</span>
       </a>
-      <a class="btn btn-primary download-cta" href="https://github.com/shadder6/SHADDER/releases/tag/v11.5" target="_blank" rel="noopener">
+      <a class="btn btn-primary download-cta" href="https://github.com/shadder6/SHADDER/releases/tag/v12.0" target="_blank" rel="noopener">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        <span>Download v11.5</span>
+        <span>Download<span class="dl-ver"> v12.0</span></span>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
@@ -602,6 +634,7 @@
     </div>
   </nav>
   <div class="mobile-drawer" id="mobileDrawer">
+    <a class="download-cta" href="https://github.com/shadder6/SHADDER/releases/tag/v12.0" target="_blank" rel="noopener" style="background: var(--grad); color: #fff; font-weight: 700; text-align: center;">↓ Download SHADDER v12.0</a>
     <a href="#architecture">01 // Architecture</a>
     <a href="#vram">02 // 6 GB VRAM Lab</a>
     <a href="#profiles">03 // Hardware Profiles</a>
@@ -621,18 +654,18 @@
           <div class="hero-copy">
             <div class="eyebrow hero-anim">
               <span class="pulse-dot"></span>
-              <span>SHADDER &bull; Release v11.5</span>
+              <span>SHADDER &bull; Release v12.0</span>
             </div>
             <h1 class="hero-anim">
               NEXT-GEN PC PLAY.<br />
               <span class="grad-text">BUILT FOR 6GB+.</span>
             </h1>
             <p class="hero-sub hero-anim">
-              <strong>SHADDER v11.5</strong> is a zero-rebuild drop-in upgrade featuring our brand-new built-in <strong>SHADDER Self Radio</strong> (play your own local MP3/WAV/FLAC songs right through the car radio!), <strong>7 crash &amp; hang guards</strong>, <strong>5 CPU micro-optimizations</strong>, <strong>complete KBM &amp; aircraft HUD fixes</strong>, <strong>dual Mod Menus (WorldSmith F8 + Kerosene/ViceHook .asi F4)</strong>, and <strong>~570 MB lower 6 GB VRAM</strong> &mdash; paired with <strong>118 native shaders</strong>, <strong>DLSS + XeSS + FSR 2x/3x/4x MFG</strong>, and <strong>1-click Windows Developer Mode CPU boost</strong>.
+              <strong>SHADDER v12.0</strong> delivers our biggest leap yet &mdash; <strong>150 native DXIL shaders (+25&ndash;35% native FPS)</strong>, <strong>night road &amp; tire shadow grain fixed</strong> (even with RR OFF), a brand-new <strong>AAAA Launcher with live Controls key rebinding</strong>, razor-sharp <strong>F9 HUD &amp; F10 menu</strong>, retuned <strong>6 GB VRAM sweet spot</strong> (4.3&ndash;4.9 GB steady, 0 refusals), <strong>optional isolated DLSS 5 (RTX 40/50)</strong>, <strong>Legacy GTX 16xx / 10xx modes</strong>, and built-in <strong>SHADDER Self Radio</strong>.
             </p>
             <div class="hero-actions hero-anim">
-              <a class="btn btn-primary btn-lg magnetic download-cta" href="https://github.com/shadder6/SHADDER/releases" target="_blank" rel="noopener">
-                <span>Download on GitHub</span>
+              <a class="btn btn-primary btn-lg magnetic download-cta" href="https://github.com/shadder6/SHADDER/releases/tag/v12.0" target="_blank" rel="noopener">
+                <span>Download v12.0 on GitHub</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               </a>
               <a class="btn btn-ghost magnetic" href="https://discord.gg/wyNFTC5TtH" target="_blank" rel="noopener">
@@ -645,27 +678,27 @@
             </div>
             <div class="hero-meta hero-anim">
               <div class="meta-item">
+                <span>Native Shaders</span>
+                <strong>150 DXIL</strong>
+              </div>
+              <div class="meta-item">
                 <span>Upscalers &amp; FG</span>
                 <strong>DLSS &bull; XeSS &bull; FSR</strong>
               </div>
               <div class="meta-item">
-                <span>Internal Base</span>
-                <strong>&ge;720p / 800p</strong>
+                <span>GPU Support</span>
+                <strong>GTX 10 &rarr; RTX 50</strong>
               </div>
               <div class="meta-item">
-                <span>Frame Gen</span>
-                <strong>2x / 3x / 4x MFG</strong>
-              </div>
-              <div class="meta-item">
-                <span>Editions &amp; Mods</span>
-                <strong>Ultimate + Trainer</strong>
+                <span>From v11.0/v11.5</span>
+                <strong>Zero Full Rebuild</strong>
               </div>
             </div>
           </div>
 
           <div class="telemetry-card hero-anim" id="heroCard">
             <div class="hud-top">
-              <span class="hud-brand">SHADDER v11.5 // LIVE TELEMETRY</span>
+              <span class="hud-brand">SHADDER v12.0 // LIVE TELEMETRY</span>
               <span class="hud-keys">F9 HUD &middot; F10 MENU &middot; F8/F4 MODS &middot; F7 1ST-PERSON</span>
             </div>
             <div class="hud-fps-row">
@@ -677,23 +710,23 @@
             </div>
             <div class="frametime-graph" id="ftGraph" aria-hidden="true"></div>
             <div class="hud-vram-label">
-              <span>VRAM BUDGET (6 GB CLASS)</span>
-              <strong>4.3 / 4.8 GB GREEN</strong>
+              <span>VRAM BUDGET (6 GB SWEET SPOT)</span>
+              <strong>4.4 / 5.9 GB GREEN</strong>
             </div>
             <div class="vram-bar">
               <div class="vram-seg" style="width:24%;background:#f59e0b"></div>
               <div class="vram-seg" style="width:18%;background:#38bdf8"></div>
               <div class="vram-seg" style="width:14%;background:#a855f7"></div>
               <div class="vram-seg" style="width:12%;background:#34d399"></div>
-              <div class="vram-seg" style="width:9%;background:#ff3b8d"></div>
+              <div class="vram-seg" style="width:8%;background:#ff3b8d"></div>
             </div>
             <ul class="hud-list">
-              <li><span class="k">Upscaler &amp; Sharpen</span><span class="v cyan">DLSS Auto-INT8 (E / K) + HDR-Safe RCAS</span></li>
-              <li><span class="k">Frame Generation</span><span class="v mint">DLSS 2x-4x MFG &bull; XeSS 2x &bull; FSR 2x</span></li>
-              <li><span class="k">Shaders &amp; RT</span><span class="v">118 Native DXIL + BLAS Compaction</span></li>
-              <li><span class="k">6 GB VRAM Guard</span><span class="v mint">SLRU/2Q Mips + WDDM Re-Promotion</span></li>
-              <li><span class="k">Extras Unlocked</span><span class="v pink">Ultimate + WorldSmith / Kerosene .asi</span></li>
-              <li><span class="k">Display &amp; Controls</span><span class="v">16:10 / 21:9 &bull; Fixed KBM + DualSense</span></li>
+              <li><span class="k">Upscaler &amp; Grain Fix</span><span class="v cyan">DLSS (E / K) + Stabiliser + RCAS 0.2</span></li>
+              <li><span class="k">Frame Generation</span><span class="v mint">DLSS 2x&ndash;4x MFG &bull; XeSS 3.0 &bull; FSR 3.1</span></li>
+              <li><span class="k">Shaders &amp; RT</span><span class="v">150 Native DXIL + Vectorized RT</span></li>
+              <li><span class="k">6 GB VRAM Guard</span><span class="v mint">2944 MiB Pool &bull; 0 Downtown Refusals</span></li>
+              <li><span class="k">Optional Extras</span><span class="v pink">DLSS 5 (RTX 40/50) &bull; Self Radio &bull; Mods</span></li>
+              <li><span class="k">Legacy &amp; Controls</span><span class="v">GTX 16xx / 10xx &bull; Live Key Rebinding</span></li>
             </ul>
           </div>
         </div>
@@ -703,24 +736,24 @@
     <!-- MARQUEE -->
     <div class="marquee-wrap">
       <div class="marquee">
-        <span>DLSS + XeSS 3.0 + FSR 3.1.6 All-In-One</span>
-        <span>Native 2x / 3x / 4x MFG on RTX 20 &amp; 30</span>
-        <span>&ge;720p / 800p Base Render (No Blurry 540p)</span>
-        <span>True Glassmorphic F9 HUD &amp; F10 Settings Menu</span>
-        <span>Ultimate Edition &amp; Vice City Pack Unlocked</span>
-        <span>Built-In In-Game Trainer Mod Menu (1-Click Toggle)</span>
-        <span>BMI2 BC7 + libdeflate 1.27 DirectStorage Streaming</span>
-        <span>Native 16:10, 16:9 &amp; 21:9 Ultrawide Support</span>
-        <span>HDR-Safe Anti-Flashbang RCAS &amp; CAS Sharpening</span>
-        <span>DLSS + XeSS 3.0 + FSR 3.1.6 All-In-One</span>
-        <span>Native 2x / 3x / 4x MFG on RTX 20 &amp; 30</span>
-        <span>&ge;720p / 800p Base Render (No Blurry 540p)</span>
-        <span>True Glassmorphic F9 HUD &amp; F10 Settings Menu</span>
-        <span>Ultimate Edition &amp; Vice City Pack Unlocked</span>
-        <span>Built-In In-Game Trainer Mod Menu (1-Click Toggle)</span>
-        <span>BMI2 BC7 + libdeflate 1.27 DirectStorage Streaming</span>
-        <span>Native 16:10, 16:9 &amp; 21:9 Ultrawide Support</span>
-        <span>HDR-Safe Anti-Flashbang RCAS &amp; CAS Sharpening</span>
+        <span>150 Native DXIL Shaders (+25–35% Native FPS)</span>
+        <span>Night Road &amp; Tire Shadow Grain Fixed</span>
+        <span>Brand-New AAAA Launcher &amp; Live Key Rebinding</span>
+        <span>Razor-Sharp F9 Telemetry HUD &amp; Borderless F10 Menu</span>
+        <span>Optional Isolated DLSS 5 (RTX 40 / 50)</span>
+        <span>Legacy GTX 16xx No-RT &amp; GTX 10-Series Pascal Modes</span>
+        <span>SHADDER Self Radio (0 FPS Local MP3/WAV/FLAC)</span>
+        <span>DLSS + XeSS 3.0.2 + FSR 3.1.6 2x/3x/4x MFG</span>
+        <span>Zero Full Cache Rebuild from v11.0 / v11.5</span>
+        <span>150 Native DXIL Shaders (+25–35% Native FPS)</span>
+        <span>Night Road &amp; Tire Shadow Grain Fixed</span>
+        <span>Brand-New AAAA Launcher &amp; Live Key Rebinding</span>
+        <span>Razor-Sharp F9 Telemetry HUD &amp; Borderless F10 Menu</span>
+        <span>Optional Isolated DLSS 5 (RTX 40 / 50)</span>
+        <span>Legacy GTX 16xx No-RT &amp; GTX 10-Series Pascal Modes</span>
+        <span>SHADDER Self Radio (0 FPS Local MP3/WAV/FLAC)</span>
+        <span>DLSS + XeSS 3.0.2 + FSR 3.1.6 2x/3x/4x MFG</span>
+        <span>Zero Full Cache Rebuild from v11.0 / v11.5</span>
       </div>
     </div>
 
@@ -731,92 +764,92 @@
           <span class="sec-kicker">01 // Deep Engine Engineering</span>
           <h2>Not a config tweak.<br />An architectural overhaul.</h2>
           <p class="sec-desc">
-            Every single bottleneck &mdash; from 128 MiB VRAM fragmentation and 5-second GPU stalls to HUD-smearing frame generation and multi-gigabyte descriptor leaks &mdash; was surgically resolved at the Rust &amp; D3D12 level.
+            Every single bottleneck &mdash; from night-shadow grain and 128 MiB VRAM fragmentation to camera photo bugs, GPU stalls, and blurry overlays &mdash; was surgically resolved at the Rust, HLSL &amp; D3D12 level.
           </p>
         </div>
 
         <div class="bento">
           <article class="bento-card span-7 reveal">
-            <span class="card-badge">UPSCALING &amp; MULTI-FRAME GEN</span>
-            <h3>All-In-One DLSS, XeSS 3.0 &amp; FSR 3.1.6 + RTX 20/30 MFG</h3>
+            <span class="card-badge">SHADERS, RT &amp; VISUAL FIXES</span>
+            <h3>150 Native DXIL Shaders &amp; Night Shadow Grain Fixed</h3>
             <p>
-              Pre-bundled with <strong>NVIDIA DLSS (Auto-INT8 2x/3x/4x MFG on RTX 20/30/40/50 with zero popup overlay)</strong>, <strong>Intel XeSS 3.0 SR + XeFG + XeLL</strong>, and <strong>AMD FSR 3.1.6</strong>. Renders at crisp <strong>&ge;720p/800p internal resolution</strong> with Reflex Boost &amp; HDR-safe fp16-clamped RCAS sharpening.
+              Ships <strong>150 native replacement DXIL shaders</strong> (36+ new/upgraded GPU shaders &amp; vectorized RT shadow tracing) delivering <strong>+25&ndash;35% higher native FPS</strong> on 6 GB laptops. Automatic DLSS temporal stabilisation and retuned RCAS eliminate night road &amp; tire-shadow black grain even with Ray Reconstruction OFF, plus fixed in-game phone photos.
+            </p>
+            <div class="pill-row">
+              <span class="pill">150 Bundled DXIL</span>
+              <span class="pill">+25–35% Native FPS</span>
+              <span class="pill">Night Grain Fixed</span>
+              <span class="pill">Phone Camera Fixed</span>
+            </div>
+          </article>
+
+          <article class="bento-card span-5 reveal">
+            <span class="card-badge mint">6 GB VRAM SWEET SPOT</span>
+            <h3>2944 MiB Pool, BLAS Compaction &amp; Zero Refusals</h3>
+            <p>
+              Retuned 6 GB VRAM budget (<code>2944 MiB</code> soft cap + <code>4900 MB</code> card budget), reusable 4 MiB copy slabs, prebuilt RT BLAS compaction, SLRU/2Q kept-mip caching, and post-spike WDDM heap re-promotion hold downtown Vice City steady at <strong>4.3&ndash;4.9 GB</strong> with zero texture refusals.
+            </p>
+            <div class="pill-row">
+              <span class="pill">2944 MiB 6 GB Cap</span>
+              <span class="pill">RT BLAS Compaction</span>
+              <span class="pill">SLRU/2Q Mips</span>
+              <span class="pill">0 Refusals</span>
+            </div>
+          </article>
+
+          <article class="bento-card span-5 reveal">
+            <span class="card-badge cyan">UPSCALING &amp; OPTIONAL DLSS 5</span>
+            <h3>DLSS, XeSS 3.0.2, FSR 3.1.6 + Isolated DLSS 5</h3>
+            <p>
+              Pre-bundled with <strong>NVIDIA DLSS (2x/3x/4x MFG on RTX 20/30/40/50)</strong>, <strong>Intel XeSS 3.0.2 + XeFG</strong>, and <strong>AMD FSR 3.1.6</strong>. Includes an isolated 1-click <strong>DLSS 5 Neural Rendering</strong> toggle (ReShade 6.8 + RenoDX for RTX 40/50) &mdash; strictly <strong>OFF by default</strong> with zero DLL load or FPS overhead.
             </p>
             <div class="pill-row">
               <span class="pill">DLSS 2x&ndash;4x MFG</span>
-              <span class="pill">Intel XeSS 3.0 + XeFG</span>
+              <span class="pill">Isolated DLSS 5</span>
+              <span class="pill">XeSS 3.0.2 + XeFG</span>
               <span class="pill">AMD FSR 3.1.6</span>
-              <span class="pill">Zero Flashbang Spikes</span>
-            </div>
-          </article>
-
-          <article class="bento-card span-5 reveal">
-            <span class="card-badge mint">6 GB / 8 GB VRAM &bull; -570 MB</span>
-            <h3>BLAS Compaction, Reusable Slabs &amp; WDDM Recovery</h3>
-            <p>
-              Re-enabled 4 MiB producer-segregated reusable copy slabs (<strong>~430 MB saved</strong>), native NVIDIA prebuilt BLAS compaction + 4 MiB RT slabs (<strong>~140 MB saved</strong>), SLRU/2Q protected kept-mip caching, superseded coarser-mip eviction, and post-spike WDDM heap re-promotion keep 6 GB GPUs smoothly under budget.
-            </p>
-            <div class="pill-row">
-              <span class="pill">4 MiB Copy Slabs</span>
-              <span class="pill">RT BLAS Compaction</span>
-              <span class="pill">SLRU/2Q Mips</span>
-              <span class="pill">WDDM Re-Promotion</span>
-            </div>
-          </article>
-
-          <article class="bento-card span-5 reveal">
-            <span class="card-badge cyan">SHADERS, CPU &amp; STABILITY</span>
-            <h3>7 Crash Guards, 5 CPU Optimizations &amp; 118 Native Shaders</h3>
-            <p>
-              Adds <strong>7 byte-verified crash &amp; hang guards</strong> (pool overflow, vehicle free-list, freed-entity vtable, subrender joinwake), <strong>5 guest CPU micro-optimizations</strong> (lock-free PSO cache, 44-site <code>LOCK ADD</code>, AVX2 scan, fast <code>tanf</code>, lazy <code>XMem</code> commit), <strong>118 native replacement shaders</strong>, and <strong>1-click Windows Developer Mode</strong> to stop background D3D12 stutter.
-            </p>
-            <div class="pill-row">
-              <span class="pill">7 Crash Guards</span>
-              <span class="pill">5 CPU Micro-Opts</span>
-              <span class="pill">118 Bundled DXIL</span>
-              <span class="pill">Zero Cache Rebuild</span>
             </div>
           </article>
 
           <article class="bento-card span-7 reveal">
-            <span class="card-badge gold">SELF RADIO, EXTRAS &amp; .ASI MODS</span>
-            <h3>SHADDER Self Radio, Dual Mod Menus &amp; .ASI Scripts</h3>
+            <span class="card-badge gold">AAAA LAUNCHER &amp; LIVE CONTROLS</span>
+            <h3>Redesigned Split-Inspector Launcher &amp; Key Rebinding</h3>
             <p>
-              Drop your own <strong>MP3 / WAV / FLAC / M4A</strong> songs into <code>music\</code> and tune to <strong>SHADDER Self Radio</strong> right on GTA VI's car radio wheel (custom emblem, live Song Title &amp; Artist, 0 FPS cost, Windows 10 &amp; 11!). Plus <strong>Ultimate Edition</strong> unlocked and 1-click switching between <strong>WorldSmith (<code>F8</code>)</strong> and <strong>Kerosene + ViceHook <code>.asi</code> (<code>F4</code>)</strong>.
+              All-new <strong>SHADDER v12.0 AAAA Launcher</strong> featuring the official transparent GTA VI logo, auto-rotating Vice City artwork, live <strong>Estimated VRAM meter</strong>, hardware-matched rig recommendations, <strong>1-click Windows Developer Mode CPU Boost</strong>, and interactive click-to-rebind keyboard/mouse <strong>Controls</strong> saved to <code>bindings.ini</code>.
             </p>
             <div class="pill-row">
-              <span class="pill">SHADDER Self Radio</span>
-              <span class="pill">WorldSmith (F8)</span>
-              <span class="pill">Kerosene + .ASI (F4)</span>
-              <span class="pill">Full KBM Fixes</span>
+              <span class="pill">Split-Inspector UI</span>
+              <span class="pill">Live Key Rebinding</span>
+              <span class="pill">Live VRAM Meter</span>
+              <span class="pill">Dev Mode CPU Boost</span>
             </div>
           </article>
 
           <article class="bento-card span-6 reveal">
-            <span class="card-badge">TRUE GLASSMORPHIC OVERLAYS</span>
-            <h3>Redesigned F9 Telemetry HUD &amp; F10 Settings Suite</h3>
+            <span class="card-badge">RAZOR-SHARP F9 &amp; F10 SUITE</span>
+            <h3>Crisp Native-Scale F9 HUD &amp; Borderless F10 Menu</h3>
             <p>
-              Hardware alpha-blended <strong>glassmorphic F9 HUD</strong> (Compact &amp; Expanded with live frame-time graph and color-coded VRAM pool breakdown) and <strong>F10 Settings Menu</strong> with blended GTA VI artwork, live key rebinding, and instant header-bar <code>F5 Restart</code> / <code>F6 Exit</code> actions at ~0.01 ms GPU cost.
+              Rebuilt <strong>F9 Telemetry Overlay</strong> (fixed glyph AA haloing, bold pink FG FPS + native FPS, 1% lows, live VRAM &amp; RAM meters) paired with our borderless <strong>A+C F10 Settings Suite</strong> across 5 tabs (<code>Suggested</code>, <code>Graphics</code>, <code>Display</code>, <code>Controls</code>, <code>Advanced</code>) with live save persistence and header <code>F5 Restart</code> / <code>F6 Exit</code>.
             </p>
             <div class="pill-row">
-              <span class="pill">Zero Black Corners</span>
+              <span class="pill">Crisp 1.0x Typography</span>
+              <span class="pill">5-Tab Borderless F10</span>
               <span class="pill">Header Restart &amp; Exit</span>
-              <span class="pill">Live Key Rebinding</span>
               <span class="pill">0% FPS Cost</span>
             </div>
           </article>
 
           <article class="bento-card span-6 reveal">
-            <span class="card-badge cyan">NATIVE PC LAUNCHER</span>
-            <h3>SHADDER v11.5 Modern Launcher &amp; PS5 Pro Preset</h3>
+            <span class="card-badge cyan">SELF RADIO, MODS &amp; LEGACY GPUS</span>
+            <h3>Self Radio, Dual Mod Menus &amp; GTX 10/16 Support</h3>
             <p>
-              Refreshed high-DPI v11.5 launcher featuring live hardware detection, <strong>1-click Windows Developer Mode CPU Boost</strong>, Mod Menu selector (WorldSmith / Kerosene / Off), <strong>PS5 Pro Fidelity Preset (Feroz Updated)</strong>, sleek Compiling Pipelines banner, DLSS FG auto-pause when F10 is open, and automatic <strong>16:10 &amp; Ultrawide</strong> aspect patching.
+              Drop your own <strong>MP3 / WAV / FLAC / M4A</strong> songs into <code>music\</code> for <strong>SHADDER Self Radio</strong> right on GTA VI's car radio wheel at 0 FPS cost. Switch between <strong>WorldSmith (<code>F8</code>)</strong> and <strong>Kerosene + ViceHook <code>.asi</code> (<code>F4</code>)</strong>, or enable <strong>Legacy GTX 16xx No-RT</strong> and <strong>GTX 10-Series Pascal</strong> modes in 1 click.
             </p>
             <div class="pill-row">
-              <span class="pill">PS5 Pro Fidelity Preset</span>
-              <span class="pill">DualSense Triggers &amp; Haptics</span>
-              <span class="pill">Session History</span>
-              <span class="pill">100% Portable ZIP</span>
+              <span class="pill">SHADDER Self Radio</span>
+              <span class="pill">WorldSmith &amp; Kerosene</span>
+              <span class="pill">GTX 16xx No-RT</span>
+              <span class="pill">GTX 10-Series Mode</span>
             </div>
           </article>
         </div>
@@ -830,7 +863,7 @@
           <span class="sec-kicker">02 // 6 GB &amp; 16 GB Hardware Discipline</span>
           <h2>Built for real laptops,<br />not just 24 GB flagship rigs.</h2>
           <p class="sec-desc">
-            Standard builds assume 12&ndash;24 GB of VRAM and 32 GB of system RAM. SHADDER v11.5 compacts prebuilt RT BLAS, reuses 4 MiB copy slabs, protects working-set textures via SLRU/2Q, re-promotes demoted WDDM heaps after city spikes, and cuts severe stutters by up to 68% on 6 GB laptops.
+            Standard builds assume 12&ndash;24 GB of VRAM and 32 GB of system RAM. SHADDER v12.0 combines 150 native DXIL shaders, a retuned 2944 MiB 6 GB pager cap, prebuilt RT BLAS compaction, reusable 4 MiB slabs, and WDDM heap recovery to keep 6 GB laptops smooth, crisp, and refusal-free through downtown Vice City.
           </p>
         </div>
 
@@ -860,20 +893,20 @@
 
           <div class="compare-box shadder reveal">
             <h3>
-              <span>SHADDER v11.5</span>
+              <span>SHADDER v12.0</span>
               <span style="font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--mint);">TUNED &amp; STABLE</span>
             </h3>
             <div class="meter-row">
-              <div class="meter-meta"><span>Copy Slabs + RT Acceleration Structures</span><span style="color:var(--mint)">~570 MB Lower VRAM</span></div>
-              <div class="meter-track"><div class="meter-fill fill-good" data-w="26%"></div></div>
+              <div class="meter-meta"><span>Native DXIL Shaders &amp; RT Throughput</span><span style="color:var(--mint)">150 DXIL &bull; +25&ndash;35% FPS</span></div>
+              <div class="meter-track"><div class="meter-fill fill-good" data-w="22%"></div></div>
             </div>
             <div class="meter-row">
-              <div class="meter-meta"><span>6 GB Laptop Steady VRAM Usage</span><span style="color:var(--mint)">4.3 &ndash; 4.8 GB Green</span></div>
-              <div class="meter-track"><div class="meter-fill fill-good" data-w="30%"></div></div>
+              <div class="meter-meta"><span>6 GB Laptop Downtown VRAM Usage</span><span style="color:var(--mint)">4.3 &ndash; 4.9 GB (2944 MiB Pool)</span></div>
+              <div class="meter-track"><div class="meter-fill fill-good" data-w="28%"></div></div>
             </div>
             <div class="meter-row">
-              <div class="meter-meta"><span>In-World Pipeline Stalls (42-Min Run)</span><span style="color:var(--mint)">1 Stall (Auto-DXCache)</span></div>
-              <div class="meter-track"><div class="meter-fill fill-good" data-w="10%"></div></div>
+              <div class="meter-meta"><span>Night Shadow Grain &amp; Photo Mode</span><span style="color:var(--mint)">Clean (Even with RR OFF)</span></div>
+              <div class="meter-track"><div class="meter-fill fill-good" data-w="12%"></div></div>
             </div>
             <div class="meter-row">
               <div class="meter-meta"><span>16 GB RAM Streaming Working Set</span><span style="color:var(--mint)">48 MB Zlib Cap &bull; 0 Refusals</span></div>
@@ -891,7 +924,7 @@
           <span class="sec-kicker">03 // Smart Hardware Profiles</span>
           <h2>Dialed in out of the box.</h2>
           <p class="sec-desc">
-            Switch between recommended SHADDER v11.5 presets in 1 click depending on your GPU VRAM class &mdash; including the <strong>PS5 Pro Fidelity Preset (Feroz Updated)</strong>. Every setting stays authoritative in <code>settings.ini</code> and can be tuned live via <code>F10</code>.
+            Switch between recommended SHADDER v12.0 presets in 1 click depending on your GPU class &mdash; from <strong>Legacy GTX 10/16</strong> and <strong>6 GB Laptops</strong> to <strong>PS5 Pro Fidelity</strong> and <strong>Optional DLSS 5 (RTX 40/50)</strong>. Every tweak persists in <code>settings.ini</code> &amp; <code>bindings.ini</code>.
           </p>
         </div>
 
@@ -901,14 +934,15 @@
             <div class="tabs" id="profileTabs">
               <button class="tab-btn active" data-profile="6gb">6 GB Laptop (RTX 3060 / 4050)</button>
               <button class="tab-btn" data-profile="8gb">8 GB Mid-Range (RTX 3070 / 4060)</button>
-              <button class="tab-btn" data-profile="12gb">12 GB+ High-End (RTX 4070 / 5080)</button>
+              <button class="tab-btn" data-profile="12gb">12 GB+ / RTX 40-50 (DLSS 5)</button>
+              <button class="tab-btn" data-profile="legacy">Legacy GTX 16xx / 10xx</button>
             </div>
           </div>
           <div class="term-body">
             <div class="code-lines" id="profileCode"></div>
             <div class="hotkeys-box">
               <div style="color:var(--pink);font-weight:700;letter-spacing:.08em;margin-bottom:4px;">IN-GAME CONTROLS</div>
-              <div class="hotkey"><span>Toggle Glassmorphic Settings Menu</span><kbd>F10</kbd></div>
+              <div class="hotkey"><span>Toggle Borderless Settings Menu</span><kbd>F10</kbd></div>
               <div class="hotkey"><span>Cycle Compact / Expanded HUD</span><kbd>F9</kbd></div>
               <div class="hotkey"><span>Toggle First-Person View</span><kbd>F7</kbd></div>
               <div class="hotkey"><span>Quick Restart / Exit (in F10)</span><div><kbd>F5</kbd> / <kbd>F6</kbd></div></div>
@@ -928,30 +962,30 @@
           <span class="sec-kicker">04 // 3-Minute Setup</span>
           <h2>Drop in. Launch. Drive.</h2>
           <p class="sec-desc">
-            Portable folder structure &mdash; keeps all data, saves, shader caches, and logs self-contained beside <code>Shadder.exe</code>.
+            Portable folder structure &mdash; keeps all data, saves, shader caches, bindings, and logs self-contained beside <code>Shadder.exe</code>.
           </p>
         </div>
 
         <div class="steps-grid">
           <div class="step-card reveal">
             <span class="step-num">01</span>
-            <h3>Grab SHADDER v11.5</h3>
-            <p>Download <code>SHADDER-v11.5-Windows.zip</code> from GitHub Releases and extract onto an SSD. <strong>Upgrading from v11.0?</strong> Just drop in &amp; keep your <code>data\</code> + <code>cache\</code> &mdash; <strong>zero shader or pipeline rebuild needed!</strong></p>
+            <h3>Grab SHADDER v12.0</h3>
+            <p>Download <code>SHADDER-v12.0-Windows.rar</code> from GitHub Releases and extract onto an SSD. <strong>Upgrading from v11.0 / v11.5?</strong> Keep your <code>data\</code> + <code>cache\</code> &mdash; <strong>zero full shader cache rebuild needed!</strong></p>
           </div>
           <div class="step-card reveal">
             <span class="step-num">02</span>
-            <h3>Game Path, Dev Mode &amp; Pre-Warm</h3>
+            <h3>Game Path &amp; Dev Mode</h3>
             <p>Launch <code>Shadder.exe</code>, select <code>game_scarlett_master.exe</code>, enable <strong>Windows Developer Mode</strong> (1-click CPU Boost in Tools!), apply <strong>NVIDIA 1 GB Shader Heap</strong> (once), and click <strong>Pre-Warm</strong> (new installs only).</p>
           </div>
           <div class="step-card reveal">
             <span class="step-num">03</span>
-            <h3>Pick Your Preset &amp; Frame Gen</h3>
-            <p>Choose your hardware preset (6 GB Laptop / 8–12 GB / 16+ GB Ultra / PS5 Pro Fidelity). DLSS Balanced/Quality (Preset E or Transformer K) + 2x/3x/4x MFG, Intel XeSS + XeFG, and AMD FSR 3.1.6 are ready out of the box.</p>
+            <h3>Pick Preset &amp; Controls</h3>
+            <p>Click your hardware-matched preset in <strong>Presets</strong> (4 GB / 6 GB Laptop Smooth / 8&ndash;12 GB / 16+ GB / PS5 Pro / Legacy GTX), rebind keys live in <strong>Controls</strong>, or drop MP3s into <code>music\</code> for Self Radio.</p>
           </div>
           <div class="step-card reveal">
             <span class="step-num">04</span>
             <h3>Launch &amp; Tune Live</h3>
-            <p>Click <strong>PLAY</strong>. Press <code>F9</code> for the glassmorphic performance HUD, <code>F10</code> for live graphics/controls + header <code>F5 Restart / F6 Exit</code>, and <code>F7</code> for First-Person View.</p>
+            <p>Click <strong>PLAY GAME</strong>. Press <code>F9</code> for the razor-sharp performance HUD, <code>F10</code> for the borderless settings &amp; controls menu + <code>F5 Restart / F6 Exit</code>, and <code>F7</code> for First-Person View.</p>
           </div>
         </div>
       </div>
@@ -961,15 +995,15 @@
     <section>
       <div class="container">
         <div class="cta-banner reveal">
-          <span class="sec-kicker" style="color:var(--cyan)">READY TO EXPERIENCE SHADDER v11.5?</span>
+          <span class="sec-kicker" style="color:var(--cyan)">READY TO EXPERIENCE SHADDER v12.0?</span>
           <h2>Download from GitHub Releases.</h2>
           <p>
-            Grab the complete all-in-one <strong>SHADDER v11.5</strong> portable launcher &amp; runtime (drop-in upgrade from v11.0 with zero cache rebuild, built-in SHADDER Self Radio local music player, 7 crash guards, 5 CPU micro-optimizations, full KBM fixes, dual WorldSmith/Kerosene .asi mod menus, ~570 MB VRAM savings, 118 native shaders, DLSS + XeSS + FSR MFG, and PS5 Pro Preset).
+            Grab the complete all-in-one <strong>SHADDER v12.0</strong> portable launcher &amp; runtime &mdash; 150 native DXIL shaders (+25&ndash;35% native FPS), night shadow grain fixed, brand-new AAAA Launcher + live key rebinding, razor-sharp F9/F10 overlays, retuned 6 GB VRAM sweet spot, optional isolated DLSS 5 (RTX 40/50), Legacy GTX 10/16 support, and SHADDER Self Radio.
           </p>
           <div class="cta-actions">
-            <a class="btn btn-primary btn-lg magnetic download-cta" href="https://github.com/shadder6/SHADDER/releases/tag/v11.5" target="_blank" rel="noopener">
+            <a class="btn btn-primary btn-lg magnetic download-cta" href="https://github.com/shadder6/SHADDER/releases/tag/v12.0" target="_blank" rel="noopener">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              <span>Download SHADDER v11.5</span>
+              <span>Download SHADDER v12.0</span>
             </a>
             <a class="btn btn-ghost magnetic" href="https://discord.gg/wyNFTC5TtH" target="_blank" rel="noopener">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
@@ -990,7 +1024,7 @@
         <div class="brand">
           <img src="assets/icon.png" alt="SHADDER" />
           <span class="brand-name">SHADDER</span>
-          <span class="brand-tag">v11.5</span>
+          <span class="brand-tag">v12.0</span>
         </div>
         <div class="foot-links">
           <a href="#architecture">Architecture</a>
@@ -999,7 +1033,7 @@
           <a href="https://discord.gg/wyNFTC5TtH" target="_blank" rel="noopener">Discord</a>
           <a href="https://buymeacoffee.com/shadder" target="_blank" rel="noopener" style="color: var(--gold);">Support</a>
           <a href="https://github.com/shadder6/SHADDER" target="_blank" rel="noopener">GitHub</a>
-          <a class="download-cta" href="https://github.com/shadder6/SHADDER/releases" target="_blank" rel="noopener">Releases</a>
+          <a class="download-cta" href="https://github.com/shadder6/SHADDER/releases/tag/v12.0" target="_blank" rel="noopener">Releases</a>
         </div>
       </div>
       <p class="legal-note">
@@ -1009,25 +1043,35 @@
   </footer>
 
   <script>
-    const GITHUB_RELEASES_URL = "https://github.com/shadder6/SHADDER/releases/tag/v11.5";
+    const GITHUB_RELEASES_URL = "https://github.com/shadder6/SHADDER/releases/tag/v12.0";
 
     document.querySelectorAll(".download-cta").forEach((el) => {
       el.setAttribute("href", GITHUB_RELEASES_URL);
     });
 
-    // Mobile drawer menu toggle
+    // Mobile drawer menu toggle + outside/Escape close
     const menuToggle = document.getElementById("menuToggle");
     const mobileDrawer = document.getElementById("mobileDrawer");
     if (menuToggle && mobileDrawer) {
-      menuToggle.addEventListener("click", () => {
+      const closeDrawer = () => {
+        mobileDrawer.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      };
+      menuToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
         const open = mobileDrawer.classList.toggle("open");
         menuToggle.setAttribute("aria-expanded", String(open));
       });
       mobileDrawer.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          mobileDrawer.classList.remove("open");
-          menuToggle.setAttribute("aria-expanded", "false");
-        });
+        link.addEventListener("click", closeDrawer);
+      });
+      document.addEventListener("click", (e) => {
+        if (mobileDrawer.classList.contains("open") && !mobileDrawer.contains(e.target) && !menuToggle.contains(e.target)) {
+          closeDrawer();
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeDrawer();
       });
     }
 
@@ -1053,34 +1097,44 @@
     // Interactive Hardware Profile Switcher
     const PROFILES = {
       "6gb": [
-        `<span class="c"># SHADDER v11.5 &mdash; 6 GB VRAM Laptop Profile (RTX 3060 / 4050)</span>`,
+        `<span class="c"># SHADDER v12.0 &mdash; 6 GB VRAM Laptop Smooth (RTX 3060 / 4050)</span>`,
         `<span class="k">ConsoleProfile</span>      = <span class="v">series-s</span>`,
-        `<span class="k">Resolution</span>          = <span class="v">1920x1200 / 1920x1080</span> <span class="c"># 20-26 native / 40-52 FG</span>`,
-        `<span class="k">Upscaler</span>            = <span class="v">dlss (Balanced, Auto-INT8) + 16x Aniso</span>`,
-        `<span class="k">FrameGeneration</span>     = <span class="v">dlss 2x / 3x / 4x MFG (or XeSS 2x XeFG)</span>`,
-        `<span class="k">StreamBudgetMb</span>      = <span class="v">1850</span> <span class="c"># + BLAS compaction + 4 MiB reusable copy slabs</span>`,
-        `<span class="k">TextureDetail</span>       = <span class="v">1 level down</span> <span class="c"># High ped/face detail, 4.5-5.0 GB VRAM</span>`,
-        `<span class="k">Extras</span>              = <span class="v">Ultimate + WorldSmith (F8) or Kerosene .asi (F4)</span>`
+        `<span class="k">Resolution</span>          = <span class="v">1680x1050 / 1920x1080</span> <span class="c"># 22+ native / 44+ 2x FG</span>`,
+        `<span class="k">Upscaler</span>            = <span class="v">dlss (Balanced, Auto-Stabilise) + RCAS 0.2</span>`,
+        `<span class="k">FrameGeneration</span>     = <span class="v">dlss 2x / 3x / 4x MFG (or XeSS 3.0.2 XeFG)</span>`,
+        `<span class="k">CardBudgetMb</span>        = <span class="v">4900</span> <span class="c"># + 2944 MiB 6 GB pool sweet spot (0 refusals)</span>`,
+        `<span class="k">TextureDetail</span>       = <span class="v">1 level down</span> <span class="c"># High face/hair detail, 4.3-4.9 GB VRAM</span>`,
+        `<span class="k">Extras</span>              = <span class="v">Self Radio + WorldSmith (F8) or Kerosene .asi (F4)</span>`
       ],
       "8gb": [
-        `<span class="c"># SHADDER v11.5 &mdash; 8 GB VRAM Profile (RTX 3070 / 4060 / RX 7600)</span>`,
+        `<span class="c"># SHADDER v12.0 &mdash; 8 GB VRAM High Visuals (RTX 3070 / 4060 / RX 7600)</span>`,
         `<span class="k">ConsoleProfile</span>      = <span class="v">series-x</span>`,
         `<span class="k">Resolution</span>          = <span class="v">1920x1080 / 1920x1200</span>`,
-        `<span class="k">Upscaler</span>            = <span class="v">dlss Quality / xess Quality</span>`,
+        `<span class="k">Upscaler</span>            = <span class="v">dlss Quality (Preset K) / xess 3.0.2 Quality</span>`,
         `<span class="k">StreamBudgetMb</span>      = <span class="v">3200</span>`,
-        `<span class="k">TextureDetail</span>       = <span class="v">full</span>`,
-        `<span class="k">RtMinimizeMemory</span>    = <span class="v">on + BLAS compaction</span>`,
-        `<span class="k">FrameGeneration</span>     = <span class="v">dlss 2x-4x MFG or xess 2x</span>`
+        `<span class="k">TextureDetail</span>       = <span class="v">full (Crisp faces, roads &amp; vehicles)</span>`,
+        `<span class="k">RtMinimizeMemory</span>    = <span class="v">on + BLAS compaction + 150 DXIL shaders</span>`,
+        `<span class="k">FrameGeneration</span>     = <span class="v">dlss 2x-4x MFG or xess 2x XeFG</span>`
       ],
       "12gb": [
-        `<span class="c"># SHADDER v11.5 &mdash; 12 GB+ / PS5 Pro Fidelity Profile (RTX 4070+ / 50 Series)</span>`,
+        `<span class="c"># SHADDER v12.0 &mdash; 12 GB+ / PS5 Pro Fidelity (RTX 4070+ / 50 Series)</span>`,
         `<span class="k">ConsoleProfile</span>      = <span class="v">series-x (or PS5 Pro Fidelity Preset)</span>`,
         `<span class="k">Resolution</span>          = <span class="v">2560x1440 / 3840x2160</span>`,
         `<span class="k">Upscaler</span>            = <span class="v">dlss Quality (Preset K) + Ray Reconstruction</span>`,
-        `<span class="k">StreamBudgetMb</span>      = <span class="v">default</span>`,
+        `<span class="k">DLSS5NeuralMode</span>     = <span class="v">optional 1-click toggle (ReShade 6.8 + RenoDX)</span>`,
         `<span class="k">TextureDetail</span>       = <span class="v">full (High/Ultra Peds, Hair &amp; Vehicles)</span>`,
-        `<span class="k">Sharpening</span>          = <span class="v">AMD RCAS (0.30, HDR-safe)</span>`,
+        `<span class="k">Sharpening</span>          = <span class="v">AMD RCAS (0.20, HDR-safe)</span>`,
         `<span class="k">FrameGeneration</span>     = <span class="v">dlss 2x / 3x / 4x MFG (Streamline)</span>`
+      ],
+      "legacy": [
+        `<span class="c"># SHADDER v12.0 &mdash; Legacy GPU Modes (GTX 16xx No-RT &amp; GTX 10-Series)</span>`,
+        `<span class="k">LegacyMode</span>          = <span class="v">GTX 16xx No-RT  /  GTX 10-Series Pascal</span>`,
+        `<span class="k">RayTracing</span>          = <span class="v">off (clean non-RT lighting fallback)</span>`,
+        `<span class="k">Upscaler</span>            = <span class="v">fsr 3.1.6 Balanced / Performance + RCAS 0.2</span>`,
+        `<span class="k">MeshShaders</span>         = <span class="v">disabled automatically on GTX 10-Series</span>`,
+        `<span class="k">TextureDetail</span>       = <span class="v">1&ndash;2 levels down (fits 4&ndash;6 GB legacy VRAM)</span>`,
+        `<span class="k">Shaders</span>             = <span class="v">150 Native DXIL Shaders (+25-35% FPS)</span>`,
+        `<span class="k">Controls</span>            = <span class="v">Full PC KBM + Live Key Rebinding (bindings.ini)</span>`
       ]
     };
     const profileCode = document.getElementById("profileCode");
