@@ -723,7 +723,7 @@
             <ul class="hud-list">
               <li><span class="k">Direct PC Engine</span><span class="v cyan">Native Mesh Shaders + AVX2 Diff Upload (-99.8%)</span></li>
               <li><span class="k">Upscaling &amp; FG</span><span class="v mint">DLSS Preset K/M/E &bull; AMD FSR 3.1/4 &bull; XeSS 3.0</span></li>
-              <li><span class="k">6 GB Anti-Stutter</span><span class="v">32/64 RT BLAS Cap + Paced Drop + Fullest-Heap + Non-ReBAR</span></li>
+              <li><span class="k">6 GB Anti-Stutter</span><span class="v">AVX2 libdeflate + 32/64 RT Cap + 2s Heap Retention + SleepGuard</span></li>
               <li><span class="k">CPU &amp; Streaming</span><span class="v mint">Intel SSE4a Fix + WingVIn AVX2 + Beside PSO Warm</span></li>
               <li><span class="k">Mods &amp; Audio</span><span class="v pink">Kerosene v0.15 (F4) &bull; Native F1 &bull; Self Radio</span></li>
               <li><span class="k">Launcher &amp; Controls</span><span class="v">Ctrl+K Live Search &bull; Scheme 1 Lock &bull; Persistent Saves</span></li>
@@ -1100,9 +1100,9 @@
         `<span class="c"># SHADDER Native 1 &mdash; 6 GB VRAM Laptop Smooth (RTX 3060 / 4050)</span>`,
         `<span class="k">EngineMode</span>          = <span class="v">native (Direct PC D3D12 + GPU_UPLOAD)</span>`,
         `<span class="k">Resolution</span>          = <span class="v">1680x1050 / 1920x1080</span> <span class="c"># 25.7 avg / 41 peak native (51-82 FG)</span>`,
-        `<span class="k">Upscaler</span>            = <span class="v">dlss Balanced (Transformer Preset K) + RCAS 0.2</span>`,
+        `<span class="k">Upscaler</span>            = <span class="v">dlss Quality (Transformer Preset K) + Bionov #552 Grain Fix</span>`,
         `<span class="k">FrameGeneration</span>     = <span class="v">dlss 2x / 3x / 4x MFG (or AMD FSR / XeSS 3.0.2)</span>`,
-        `<span class="k">VramGuard</span>           = <span class="v">32/64 RT BLAS Cap + Paced Drop + Fullest-Heap + LOW</span>`,
+        `<span class="k">VramGuard</span>           = <span class="v">AVX2 libdeflate + 32/64 RT Cap + 2s Retention + SleepGuard</span>`,
         `<span class="k">TextureDetail</span>       = <span class="v">1 level down</span> <span class="c"># Crisp faces/cables, 4.4-4.8 GB, 0 evictions</span>`,
         `<span class="k">Trainers &amp; Audio</span>   = <span class="v">Kerosene v0.15 (F4/F2) + Native F1 + Self Radio</span>`
       ],
