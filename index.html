@@ -723,7 +723,7 @@
             <ul class="hud-list">
               <li><span class="k">Direct PC Engine</span><span class="v cyan">Native Mesh Shaders + AVX2 Diff Upload (-99.8%)</span></li>
               <li><span class="k">Upscaling &amp; FG</span><span class="v mint">DLSS Preset K/M/E &bull; AMD FSR 3.1/4 &bull; XeSS 3.0</span></li>
-              <li><span class="k">6 GB Anti-Stutter</span><span class="v">AVX2 libdeflate + 32/64 RT Cap + 2s Heap Retention + SleepGuard</span></li>
+              <li><span class="k">6 GB Anti-Stutter</span><span class="v">Zero-Spill 6 GB + 16 GB PSO Keep + AVX2 libdeflate + SleepGuard</span></li>
               <li><span class="k">CPU &amp; Streaming</span><span class="v mint">Intel SSE4a Fix + AVX2 Prefetch + Beside PSO Warm</span></li>
               <li><span class="k">Mods &amp; Audio</span><span class="v pink">Kerosene v0.15 (F4) &bull; Native F1 &bull; Self Radio</span></li>
               <li><span class="k">Launcher &amp; Controls</span><span class="v">Ctrl+K Live Search &bull; Scheme 1 Lock &bull; Persistent Saves</span></li>
@@ -787,7 +787,7 @@
             <span class="card-badge mint">6 GB VRAM ANTI-STUTTER LAB</span>
             <h3>Paced Off-Thread Cleanup, Fullest-Heap &amp; Non-ReBAR Auto</h3>
             <p>
-              SHADDER Native 1 keeps <strong>paced off-thread D3D12 heap drops</strong> active even under tight 6 GB VRAM, packs streamed textures into the <strong>fullest heap first</strong> with <code>LOW</code> residency priority + <strong>1 spare heap</strong>, and adds <strong>automatic Non-ReBAR GPU staged fallback</strong> so every card stays stutter-free with zero WDDM evictions.
+              SHADDER Native 1 keeps <strong>active 6 GB geometry in fast GDDR6</strong> (adaptive margin + safe 5.5 GiB headroom with auto WDDM backoff), <strong>retains compiled PSOs on 16 GB laptops</strong> (zero mid-drive recompile storms), calms file-heap compaction, and adds <strong>automatic Non-ReBAR GPU staged fallback</strong> so every card stays stutter-free.
             </p>
             <div class="pill-row">
               <span class="pill">0 &ge;200 ms Freezes</span>
@@ -1102,7 +1102,7 @@
         `<span class="k">Resolution</span>          = <span class="v">1680x1050 / 1920x1080</span> <span class="c"># 25.7 avg / 41 peak native (51-82 FG)</span>`,
         `<span class="k">Upscaler</span>            = <span class="v">dlss Quality (Transformer Preset K) + 256-Frame Grain Fix</span>`,
         `<span class="k">FrameGeneration</span>     = <span class="v">dlss 2x / 3x / 4x MFG (or AMD FSR / XeSS 3.0.2)</span>`,
-        `<span class="k">VramGuard</span>           = <span class="v">AVX2 libdeflate + 32/64 RT Cap + 2s Retention + SleepGuard</span>`,
+        `<span class="k">VramGuard</span>           = <span class="v">Adaptive 6 GB GDDR6 + 16 GB PSO Retention + Calmed Compaction</span>`,
         `<span class="k">TextureDetail</span>       = <span class="v">1 level down</span> <span class="c"># Crisp faces/cables, 4.4-4.8 GB, 0 evictions</span>`,
         `<span class="k">Trainers &amp; Audio</span>   = <span class="v">Kerosene v0.15 (F4/F2) + Native F1 + Self Radio</span>`
       ],
